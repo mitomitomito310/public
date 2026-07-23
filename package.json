@@ -1,0 +1,11 @@
+{
+  "name": "midnight-mansion",
+  "version": "1.0.0",
+  "description": "A rich UI browser horror game.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "build": "node --check src/main.js"
+  }
+}
