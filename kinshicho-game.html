@@ -180,6 +180,199 @@ body:has(#modeSelect:not([hidden])) :is(header,footer,#tag,#news,#award){visibil
 @media(max-width:370px){.money svg,.stat:not(#clock) svg{display:none}#clock{padding:0 3px}.round{width:31px}}
 @media(max-height:520px) and (orientation:landscape){#mainMark{width:min(47vw,81vh)}.choice{font-size:clamp(13px,3.82vh,18px)}#modes{width:min(83vw,166vh)}}
 
+/* タッチ端末の表示。画面下の案内は指を遮らない。 */
+#guide9,#glow9,#extras9,#more9{display:none}
+.touch9{--rim:6px;--bar:0px;--sl:max(9px,env(safe-area-inset-left));--sr:max(9px,env(safe-area-inset-right));--st:max(6px,env(safe-area-inset-top));--sb:env(safe-area-inset-bottom,0px);--head9:clamp(33px,9.6dvh,43px);--foot9:clamp(22px,6.8dvh,30px);--top:var(--head9);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.touch9 body,.touch9 #view{touch-action:none;-webkit-touch-callout:none}
+.touch9 #view{cursor:default}
+.touch9 footer{display:none}
+.touch9 .rail{height:6px}
+.touch9 .rim{border-radius:0;width:var(--rim);color:#ff438a}
+.touch9 .rim.r{color:#10dcff}
+.touch9 header{left:var(--sl);right:var(--sr);height:var(--head9);top:var(--st);margin:0;gap:clamp(4px,.88vw,10px);justify-content:flex-end;align-items:center;z-index:2;filter:none}
+.touch9 header #logo{position:relative;inset:auto;display:block;margin:0 auto 0 0;transform:rotate(-3deg);width:min(22vw,calc(4 * var(--head9)));max-height:calc(var(--head9) + 5px);filter:drop-shadow(0 2px 2px #11244799)}
+.touch9 header .stat,.touch9 header .tray,.touch9 header .round,.touch9 #extras9{background:linear-gradient(#253e69f7,#122040f5);border:1.5px solid #effbff;box-shadow:0 2px 0 #071631,0 3px 6px #0a204c50,inset 0 1px #ffffff47}
+.touch9 header .stat,.touch9 header #shelf{flex:0 0 auto;min-width:0;max-width:none;display:flex;align-items:center;justify-content:center;height:100%;gap:5px;padding:0 clamp(6px,1.08vw,13px);border-radius:13px}
+.touch9 header .stat small{font-size:9px;letter-spacing:.03em;line-height:1.1;white-space:nowrap}
+.touch9 header .stat strong,.touch9 header #shelf b{font:bold clamp(15px,4.45dvh,20px)/1.04 Arial,sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums;min-width:0;white-space:nowrap}
+.touch9 header .stat svg,.touch9 header #shelf svg:first-child{width:clamp(19px,5.9dvh,25px);height:auto;flex:none;display:block}
+.touch9 header #clock div{min-width:40px}
+.touch9 header #clock svg{width:15px}
+.touch9 header #clock.free strong{font-size:23px;line-height:.7}
+.touch9 header #clock.urgent{background:linear-gradient(#ea3470,#982051);border-color:#ffedbd}
+.touch9 header #shelf{pointer-events:auto;gap:4px;border-color:#b9edfa}
+.touch9 header #shelf label,.touch9 header #shelf svg:last-child{display:none}
+.touch9 header #shelf b{padding:0;background:none;color:white}
+.touch9 header #shelf svg:first-child{color:#77f5ff}
+.touch9 header .round{height:100%;width:var(--head9);margin:0;align-self:center;position:relative;display:grid;font-size:17px;place-items:center;flex:none}
+.touch9 #more9[aria-expanded=true]{color:#ffc543;border-color:#ffdc7d}
+.touch9 header button{position:relative}
+.touch9 header button:after{content:"";position:absolute;inset:-5px -2px}
+.touch9 #extras9{position:absolute;display:flex;gap:0;align-items:center;justify-content:center;top:calc(var(--st) + var(--head9) + 8px);right:var(--sr);z-index:3;border-radius:18px;padding:2px 4px}
+.touch9 #extras9 .viewset{margin:0;padding:0;border:none;box-shadow:none;background:transparent}
+.touch9 #extras9 button,.touch9 #extras9 .viewset{height:42px}
+.touch9 #extras9 button{margin:0;align-self:center;border:0;width:min(43px,13.4vw);background:transparent;box-shadow:none;display:grid;place-items:center;font-size:18px;border-radius:11px}
+.touch9 #extras9 button:active{background:#43caff34}
+.touch9 #extras9 #help{color:#ffef97;font-size:22px}
+.touch9 #guide9{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;pointer-events:none;padding:0 var(--sr) var(--sb) var(--sl);height:calc(var(--foot9) + var(--sb));background:linear-gradient(#101a37d4,#0c1932 90%);box-shadow:0 -3px 12px #1021495c;font-weight:900;line-height:1;white-space:nowrap;color:#fbfdff;font-size:clamp(11px,3.2dvh,15px);text-shadow:0 1px 2px #001747}
+.touch9 #guide9:after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(to right,#ff3984 0%,#ffa4ce 49.8%,#8efaff 50.2%,#08baf4)}
+.half9{display:flex;align-items:center;gap:.5em;justify-content:center;height:100%;padding-top:2px}
+.half9 b{color:var(--t);font:bold 1.04em/1.22 Arial;border-radius:50%;background:white;text-shadow:none;width:1.25em;text-align:center}
+.half9 i{font-style:normal;color:var(--accent)}
+.left9{--accent:#ff9fc4;--t:#e22468}
+.right9{--accent:#73edff;--t:#0088c8}
+#single9{grid-column:1/-1;text-align:center;display:none;color:#ffe58a;letter-spacing:.05em}
+#guide9.single9 .half9{display:none}
+#guide9.single9 #single9{display:block}
+#guide9[data-step="right"] .right9,#guide9[data-step="wait"] .left9,#guide9[data-step="back"] .left9{opacity:.52}
+#guide9[data-step="right"] .left9 i,#guide9[data-step="back"] .right9 i{display:none}
+#guide9[data-step="right"] .left9,#guide9[data-step="back"] .right9,#guide9[data-step="wait"] .right9{color:var(--accent)}
+.touch9 #glow9{position:absolute;inset:0;pointer-events:none;display:block;transition:box-shadow .09s}
+#glow9.left9{box-shadow:inset 11px 0 24px -6px #ff327dc9}
+#glow9.right9{box-shadow:inset -11px 0 24px -6px #19dcffee}
+.touch9 #glow9:after{content:"";position:absolute;top:var(--st);left:50%;height:0;width:0;margin-left:-4px;border:4px solid transparent;border-top:5px solid #ffffffd4;filter:drop-shadow(0 1px 1px #17406d);display:none}
+.touch9 #news{top:calc(var(--st) + var(--head9) + 7px);font-size:clamp(11px,3dvh,14px);line-height:1.3;width:max-content;max-width:85vw;padding:5px 12px}
+.touch9 #tag{font-size:11px;padding:3px 7px;line-height:1.3;max-width:78vw;white-space:normal;text-align:center}
+.touch9 #award{top:44%;max-width:88vw}
+.touch9 #award strong{font-size:clamp(37px,15dvh,76px)}
+.touch9 #award b{padding:.36em .9em;max-width:85vw}
+.touch9 #reward{font-size:clamp(15px,5.5dvh,24px);padding:.16em .75em .27em}
+.touch9 .panel{max-height:calc(100dvh - var(--st) - var(--sb) - 18px);overscroll-behavior:contain}
+.touch9 #overlay,.touch9 #win,.touch9 #album{padding:var(--st) var(--sr) var(--sb) var(--sl)}
+.touch9 #overlay.side{padding-right:var(--sr)}
+.touch9 #overlay .panel{width:min(100%,420px);padding:19px}
+.touch9 #overlay .close,.touch9 #album .close,.touch9 #win .close{height:34px}
+.touch9 button.row,.touch9 .panel button{touch-action:pan-y}
+.touch9 #albumBox{width:min(100%,920px);height:min(90dvh,calc(100dvh - var(--st) - var(--sb) - 16px))}
+.touch9 #albumTop{padding:9px 49px 10px 14px;min-height:48px}
+.touch9 #albumTitle{font-size:17px}
+.touch9 #albumClose{top:6px;right:9px}
+.touch9 #winCard{max-height:calc(100dvh - var(--st) - var(--sb) - 13px);width:min(100%,670px)}
+.touch9:has(#modeSelect:not([hidden])) :is(#guide9,#glow9){display:none}
+.wide9 #modeSelect{padding:calc(var(--st) + 1px) var(--sr) calc(12px + var(--sb)) var(--sl)}
+.wide9 #mainMark{width:min(43vw,70dvh,402px)}
+.wide9 #modes{width:min(87vw,174dvh,722px);gap:clamp(13px,3.4vw,24px)}
+.wide9 .choice{font-size:clamp(14px,4.32dvh,23px);padding:.4em .66em .47em .43em}
+.wide9 .choice small{font-size:max(.55em,10px)}
+.wide9 #winCard{display:grid;grid-template-columns:58% 42%;grid-template-rows:42px minmax(0,1fr);height:min(444px,calc(100dvh - var(--st) - var(--sb) - 17px));width:min(100%,846px);border-radius:18px}
+.wide9 #winScene{grid-row:1 / 3;height:100%;min-height:0;border:0;border-right:2px solid white}
+.wide9 #winTitle{grid-column:2;font-size:13px;gap:3px;padding:0 40px 0 6px;min-height:0}
+.wide9 #winBody{grid-column:2;grid-row:2;align-self:center;padding:4px 9px 10px;max-height:100%;overflow-y:auto;touch-action:pan-y}
+.wide9 #winName{font-size:clamp(14px,4.8dvh,19px)}
+.wide9 #winPay{font-size:13px;gap:4px 8px;flex-wrap:wrap}
+.wide9 #winOk{padding:8px;font-size:15px}
+.wide9 #winClose{top:5px;right:5px}
+@media(max-width:610px) and (orientation:landscape){
+ .wide9 header #logo{width:19vw}
+ .wide9 header{gap:5px}
+ .wide9 header .stat,.wide9 header #shelf{padding-inline:5px}
+ .wide9 header .stat small{display:none}
+ .wide9 #winTitle{font-size:11px}
+}
+@media(max-width:505px) and (orientation:landscape){
+ .wide9 header #logo{display:none}
+ .wide9 header{justify-content:center}
+}
+.touch9:not(.wide9){--head9:clamp(36px,10.1vw,43px);--foot9:43px;--rim:5px;--st:max(env(safe-area-inset-top),12px);--logoH:clamp(42px,9dvh,85px)}
+.touch9:not(.wide9) header{top:calc(var(--st) + var(--logoH) + 7px);justify-content:center;gap:clamp(3px,1.3vw,8px)}
+.touch9:not(.wide9) header #logo{position:absolute;left:50%;top:calc(-1 * var(--logoH) - 7px);width:min(79vw,calc(3.94 * var(--logoH)));height:var(--logoH);max-height:none;transform:translateX(-50%) rotate(-4deg)}
+.touch9:not(.wide9) header .stat,.touch9:not(.wide9) header #shelf{padding-inline:5px;gap:3px;flex:1 1 auto;min-width:0}
+.touch9:not(.wide9) header #shelf{flex:0 1 auto}
+.touch9:not(.wide9) header .stat strong,.touch9:not(.wide9) header #shelf b{font-size:clamp(14px,3.97vw,19px)}
+.touch9:not(.wide9) header #clock.free strong{font-size:24px}
+.touch9:not(.wide9) header .stat svg,.touch9:not(.wide9) header #shelf svg:first-child{width:18px}
+.touch9:not(.wide9) header #clock svg{width:12px}
+.touch9:not(.wide9) header .stat small{font-size:8px}
+.touch9:not(.wide9) #guide9{font-size:clamp(11px,2.95vw,15px)}
+.touch9:not(.wide9) .half9{gap:.32em}
+.touch9:not(.wide9) #news{top:calc(var(--st) + var(--head9) + var(--logoH) + 15px)}
+.touch9:not(.wide9) #extras9{top:calc(var(--st) + var(--head9) + var(--logoH) + 15px)}
+.touch9:not(.wide9) #mainMark{width:min(90vw,56dvh,460px)}
+.touch9:not(.wide9) #modeSelect{padding:calc(2.9dvh + var(--st)) 0 calc(4.2dvh + var(--sb))}
+.touch9:not(.wide9) #modes{gap:clamp(13px,2dvh,19px)}
+@media(max-width:385px){
+ .touch9:not(.wide9) header .stat:not(#clock) svg{display:none}
+ .touch9:not(.wide9) header .stat small{font-size:8px}
+ .touch9:not(.wide9) header .stat:not(#clock){padding-inline:3px}
+ .touch9:not(.wide9) header .round{width:33px;height:33px}
+ .touch9:not(.wide9) #guide9{--foot9:42px}
+ .touch9:not(.wide9) .half9{flex-wrap:wrap;column-gap:.3em;row-gap:0;padding:4px 3px 2px;line-height:1}
+ .touch9:not(.wide9) .half9 i{flex-basis:100%;text-align:center}
+}
+@media(max-height:520px) and (orientation:portrait){
+ .touch9:not(.wide9) .choice{font-size:15px;padding:.28em .6em .38em .4em}
+ .touch9:not(.wide9) #modes{gap:10px}
+}
+@media(max-height:300px) and (orientation:landscape){
+ .wide9{--head9:31px;--foot9:21px}
+ .wide9 .choice{padding:.24em .6em .35em .39em}
+ .wide9 #winBody{padding-block:0 8px}
+ .wide9 #winName{margin-block:2px}
+ .wide9 #winOk{margin-top:5px;padding:6px}
+ .wide9 #howSpin{display:none}
+}
+.touch9 header #more9{display:grid}
+.touch9 #extras9[hidden],.touch9 #extras9 button[hidden]{display:none!important}
+.touch9 #guide9:is([data-step=wait],[data-step=back]) .left9 i{display:none}
+.touch9 #extras9 .viewset{display:flex}
+.touch9 .panel,.touch9 #albumGrid{touch-action:pan-y}
+/* 横幅が狭い端末でも時計と数字の領域を独立させる。 */
+.touch9:not(.wide9) header{
+ display:grid;grid-template-columns:1.03fr .92fr 1.24fr .83fr var(--head9) var(--head9);
+ gap:clamp(3px,1vw,6px)
+}
+.touch9:not(.wide9) header #clock{gap:3px;padding-inline:2px}
+.touch9:not(.wide9) header #clock div{min-width:0}
+.touch9:not(.wide9) header .stat div{align-items:center}
+.touch9:not(.wide9) header .stat,.touch9:not(.wide9) header #shelf{padding-inline:1px;gap:2px}
+.touch9:not(.wide9) header .stat strong,.touch9:not(.wide9) header #shelf b{font-size:clamp(12px,3.73vw,18px)}
+.touch9:not(.wide9) header #clock strong{font-size:clamp(14px,4.1vw,19px)}
+.touch9:not(.wide9) header #clock.free strong{font-size:23px}
+.touch9:not(.wide9) header #points{text-align:center}
+.touch9:not(.wide9) header #clock svg{width:11px}
+.touch9:not(.wide9) header #shelf svg:first-child{width:clamp(14px,4.2vw,18px)}
+.touch9:not(.wide9) header .round{height:var(--head9);width:var(--head9)}
+.touch9:not(.wide9) header #logo{justify-self:start}
+@media(max-width:460px){
+ .touch9:not(.wide9) header .stat:not(#clock) svg{display:none}
+ .touch9:not(.wide9) header{grid-template-columns:1.08fr .8fr 1.23fr .96fr var(--head9) var(--head9)}
+}
+@media(max-width:355px){
+ .touch9:not(.wide9) header{gap:3px;--head9:33px}
+ .touch9:not(.wide9) header #clock.free small{font-size:7px}
+ .touch9:not(.wide9) header #clock svg{width:9px}
+}
+@media(max-width:650px) and (orientation:landscape){
+ .wide9 header #logo{min-width:0;max-width:18vw}
+ .wide9 header{gap:4px}
+ .wide9 header .stat,.wide9 header #shelf{padding-inline:4px;gap:3px}
+}
+.touch9 #glow9.left9{box-shadow:inset 18px 0 26px -7px #ff327de6}
+.touch9 #glow9.right9{box-shadow:inset -18px 0 26px -7px #16dfffeb}
+.touch9 #news{pointer-events:none}
+.touch9 #winTitle{gap:8px}
+.wide9 #winTitle{line-height:1.2}
+.touch9 #award b{white-space:normal;line-height:1.4}
+.touch9 #shelf,.touch9 .round,.touch9 #clock{touch-action:manipulation}
+.touch9 #tag{border-radius:9px;white-space:normal}
+.touch9 #guide9{padding-left:max(var(--sl),var(--sr));padding-right:max(var(--sl),var(--sr))}
+@media(max-width:530px) and (orientation:landscape){
+ .touch9 header #logo{display:none}
+ .touch9 header{justify-content:center}
+ .touch9 header .stat strong,.touch9 header #shelf b{font-size:14px}
+ .touch9 header .stat:not(#clock) svg,.touch9 header #shelf svg:first-child{width:16px}
+ .touch9 #guide9{font-size:11px}
+}
+@media(max-width:365px) and (orientation:landscape){
+ .touch9 header .stat:not(#clock) svg{display:none}
+ .touch9 header .stat strong,.touch9 header #shelf b{font-size:12px}
+ .touch9 header{gap:3px}
+}
+
+.wide9{--rim:3px;--head9:clamp(31px,8.75dvh,41px);--foot9:clamp(21px,6.5dvh,28px)}
+.wide9 .rail{height:4px}
+.wide9 #mainMark{width:min(43vw,67dvh,404px)}
+
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
 </head>
@@ -203,6 +396,7 @@ body:has(#modeSelect:not([hidden])) :is(header,footer,#tag,#news,#award){visibil
 <div class="stat"><svg viewBox="0 0 40 40"><path d="M10 8H3Q3 23 16 22M30 8H37Q37 23 24 22" stroke="#ffbc26" stroke-width="4"/><path d="M9 4H31Q31 21 22 24V30L29 33V36H11V33L18 30V24Q9 21 9 4" fill="url(#yg)"/><path d="M20 7 22 11 27 12 23 15 24 20 20 17 16 20 17 15 13 12 18 11" fill="#ff8619"/></svg><div><small>スコア</small><strong id="points">0</strong></div></div>
 <button id="sound" class="round" aria-label="音のオン・オフ"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9H7L12 5V19L7 15H3Z"/><path class="on" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/><path class="off" d="M16 9L22 15M22 9L16 15"/></svg></button>
 <button id="help" class="round" aria-label="遊び方">?</button>
+<button class="round" id="more9" aria-label="表示設定と遊び方" aria-expanded="false" aria-controls="extras9"><svg viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h4m4 0h10"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg></button>
 </header>
 <div id="news" role="status" hidden></div><div id="tag" hidden></div>
 <footer>
@@ -219,6 +413,16 @@ body:has(#modeSelect:not([hidden])) :is(header,footer,#tag,#news,#award){visibil
 <button id="plus" aria-label="拡大"><svg viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></svg></button>
 </div>
 </footer>
+<div id="extras9" hidden>
+ <button id="full9" hidden aria-label="全画面表示"><svg viewBox="0 0 24 24"><path d="M9 4H4V9M15 4H20V9M4 15V20H9M20 15V20H15"/></svg></button>
+</div>
+<div id="glow9" aria-hidden="true"></div>
+<div id="guide9" role="status" aria-live="polite">
+ <div class="half9 left9"><b>1</b><span id="first9">左半分を長押し</span><i>右へ →</i></div>
+ <div class="half9 right9"><b>2</b><span id="second9">右半分を長押し</span><i>奥へ ↑</i></div>
+ <div id="single9"></div>
+</div>
+
 <canvas id="fx"></canvas><div id="award" hidden><strong>GET!</strong><b></b><span id="reward"></span></div>
 <div id="overlay" hidden><section class="panel" id="panel" role="dialog" aria-modal="true"></section></div>
 <div id="album" hidden><section id="albumBox" class="panel" role="dialog" aria-modal="true" aria-labelledby="albumTitle">
@@ -2511,7 +2715,7 @@ function backdrop(horizon){
   }
  }
  c.fillStyle='rgba(115,198,239,'+(.15*(1-night))+')';c.fillRect(0,hy*.64,w,hy*.44);
- const side=max(.052*w,(w-viewWidth)*.5);
+ const side=wide9?max(4,w*.008):max(.052*w,(w-viewWidth)*.5);
  for(let mirror of [0,1]){
   c.save();if(mirror){c.translate(w,0);c.scale(-1,1)}
   c.beginPath();c.moveTo(0,0);c.lineTo(side*.89,0);c.lineTo(side*1.27,hy);c.lineTo(side*.87,h);c.lineTo(0,h);c.closePath();c.clip();
@@ -2535,8 +2739,254 @@ function backdrop(horizon){
  seed=oldSeed
 }
 let viewWidth=0,restY=48,autoZoom=0,camAim=V(),pan=V(),zoomCenter=V();
+// 小さな画面ではゲーム部分を左右のタッチ領域にする。
+const pocketQuery=matchMedia('(orientation:portrait) and (max-width:650px), (orientation:landscape) and (max-width:1050px) and (max-height:535px), (pointer:coarse) and (orientation:landscape) and (max-height:650px)');
+let pocket=false,wide9=false,edgeL=0,edgeR=0,edgeT=0,edgeB=0,titleT=0,titleB=0;
+let switchSides9=()=>{},clearKeys9=()=>{};
+const extras9=$('extras9'),more9=$('more9'),guide9=$('guide9');
+function closeExtras9(){
+ if(extras9.hidden)return;
+ extras9.hidden=true;more9.setAttribute('aria-expanded','false')
+}
+function mobileLayout(){
+ const was=pocket,wideWas=wide9;
+ pocket=pocketQuery.matches;wide9=pocket&&W>H;
+ if(!pocket&&!was)return;
+ const root=document.documentElement,head=document.querySelector('header'),foot=document.querySelector('footer');
+ root.classList.toggle('touch9',pocket);root.classList.toggle('wide9',wide9);
+ if(was!==pocket||wide9!==wideWas){clearKeys9();closeExtras9();if(pocket||was){zoomGoal=zoom=1;yaw=pitch=autoZoom=0;zoomCenter.set(0,0,0)}}
+ if(was!==pocket){
+  if(pocket){
+   head.insertBefore($('shelf'),$('sound'));
+   extras9.prepend(document.querySelector('.viewset'));
+   extras9.append($('help'));
+   $('full9').hidden=!(document.fullscreenEnabled&&root.requestFullscreen)
+  }else{
+   foot.prepend($('shelf'));foot.append(document.querySelector('.viewset'));head.insertBefore($('help'),more9)
+  }
+ }
+ if(!pocket)return;
+ switchSides9();
+ const r=head.getBoundingClientRect(),g=guide9.getBoundingClientRect();
+ edgeL=r.left;edgeR=W-r.right;edgeT=r.bottom+6;
+ edgeB=g.height||parseFloat(getComputedStyle(root).getPropertyValue('--foot9'))||27;
+ if(!$('modeSelect').hidden){
+  titleT=$('mainMark').getBoundingClientRect().bottom;
+  titleB=H-$('modes').getBoundingClientRect().top
+ }
+}
+// 横持ちでは、手前の通りが画面いっぱいになる幅から縮尺を決める。
+// 画面の上下にはみ出す分はクレーンの進行に合わせて縦に追う。
+const angle10=()=>clamp(43.9-10.8*W/H,17.8,31)*PI/180;
+function frontHeight10(menu){
+ const el=angle10(),bottom=menu?H-titleB+23:H-edgeB-10;
+ return clamp(((bottom-(menu?23:edgeT+6))*152/W-7*sin(el))/cos(el)-7,35,66)
+}
+function crossing10(){
+ // 近づく屋上に合わせてワイヤーを巻き、低い場所では余白を小さく保つ。
+ const x=arm.x,z=arm.z;
+ const base=max(min(restY,38),restY-max(0,hole.z-z)*.29);
+ let goal=base;
+ function clear(o,high){
+  if(high+OPENDEPTH+1.25<=base)return;
+  const dx=max(0,abs(x-o.x)-o.w*.5),dz=max(0,abs(z-o.z)-o.d*.5);
+  const gap=hypot(dx,dz);
+  const w=smooth((29-gap)/15);
+  goal=max(goal,mix(base,high+OPENDEPTH+1.25,w))
+ }
+ for(const o of buildings)if(active(o))clear(o,o.pin);
+ for(const o of [...towers,...sea,saucer,balloon,deity])if(active(o))clear(o,o.y+o.h*(o.rig?.scale.y||1));
+ for(const o of debris)if(o.state===2)clear(o,top(o));
+ return goal
+}
+let panY10=0,panX10=0,scale10=0;
+function landscape10(dt){
+ scopeSpot9=null;
+ const menu=!$('modeSelect').hidden;
+ restY=frontHeight10(menu);
+ if(reframe9&&state==='ready')arm.y=restY;
+ const center=20,dist=1010,el=angle10()+pitch,se=sin(el),ce=cos(el),sy=sin(yaw),cy=cos(yaw);
+ function screen(x,y,z){
+  const deep=sy*x+cy*z,k=dist/(dist-deep*ce-(y-center)*se);
+  return [(cy*x-sy*z)*k,((y-center)*ce-deep*se)*k]
+ }
+ const ax=arm.x+arm.sx,az=arm.z+arm.sz,ground=groundTop(ax,az);
+ const front=screen(0,0,44),head=screen(ax,arm.y+6,az),spot=screen(ax,ground+.5,az);
+ const lip=menu?H-titleB+23:H-edgeB-10;
+ const topY=menu?15:edgeT+6;
+ const face=screen(76,0,44)[0]-screen(-76,0,44)[0];
+ const base=(W-8)/max(face,148);
+ const path=smooth((hole.z-az)/71);
+ const carrying=state==='up'||state==='return'||state==='release';
+ const force=reframe9||scale10===0;
+ // 幅を基準にし、縦長の景品や高い屋上で見切れる場合に上下の余地をつくる。
+ let reach=22;
+ if(carrying)for(const e of held)reach=max(reach,e.hang+4);
+ if(state==='release')for(const e of delivering)reach=max(reach,mix(e.hang+4,22,smooth((elapsed-.95)/.75)));
+ const span=head[1]-screen(ax,arm.y-reach,az)[1];
+ const guard=clamp((lip-8)/max(1,head[1]-spot[1]),base*.8,base);
+ const goal=carrying?clamp((lip-topY)/max(span,1),base*.86,base):(menu||state==='reset')?base:guard;
+ scale10=force?goal:mix(scale10,goal,1-exp(-dt*(goal<scale10?8:4)));
+ const scale=scale10;
+ const fixed=lip+front[1]*scale;
+ const homeY=fixed+path*H*.15;
+ let follow=homeY;
+ if(!menu){
+  const nearHole=(state==='release'||state==='reset')?1:state==='return'?smooth(elapsed/max(.1,travelT)):0;
+  const rise=topY+head[1]*scale-nearHole*.025*H;
+  // 視線が景品名や屋根の境で急に上下しないよう、着地点は制限だけに使う。
+  const limit=lip+spot[1]*scale;
+  const dest=max(homeY,rise);
+  follow=carrying?dest:min(dest,max(fixed,limit));
+  if(state==='release')follow=mix(follow,fixed,smooth((elapsed-.28)/1.12));
+  if(state==='reset')follow=mix(max(fixed,rise),fixed,smooth(elapsed/.58));
+
+ }
+ panY10=force?follow:mix(panY10,follow,1-exp(-dt*(follow>panY10?16:8)));
+ const side=max(edgeL,edgeR);
+ const pad=max(4+scale*8.38,side+scale*2.65);
+ const cx=W*.5,tx=head[0]*scale+cx;
+ const aimX=cx+clamp(tx,pad,W-pad)-tx;
+ const desiredX=clamp(aimX,cx-W*.046,cx+W*.046);
+ panX10=force?desiredX:mix(panX10,desiredX,1-exp(-dt*10));
+ if(abs(yaw)<.03)panX10=clamp(panX10,cx+pad-5-tx,cx+W-pad+5-tx);
+ zoom=mix(zoom,zoomGoal,1-exp(-dt*8));
+ autoZoom=mix(autoZoom,['down','close','up'].includes(state)?1:0,1-exp(-dt*4.6));
+ if(!['ready','result'].includes(state))zoomCenter.lerp(V(ax,max(0,ground),az),1-exp(-dt*4.2));
+ const point=screen(zoomCenter.x,zoomCenter.y,zoomCenter.z);
+ const push=.015*autoZoom;
+ const px=panX10-scale*(point[0]*(zoom-1)+spot[0]*push);
+ const py=panY10+scale*(point[1]*(zoom-1)+spot[1]*push);
+ reframe9=false;viewWidth=scale*158;
+ const focal=V(0,center,0),dir=V(sy*ce,se,cy*ce);
+ camAim.copy(focal);cam.position.copy(focal).addScaledVector(dir,dist);cam.lookAt(focal);
+ cam.aspect=W/H;cam.fov=atan2(H*.5,scale*dist)*360/PI;
+ cam.near=dist-218;cam.far=dist+195;cam.zoom=zoom+push;
+ cam.setViewOffset(W,H,W*.5-px,H*.5-py,W,H);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+ postU.nearFar.value.set(cam.near,cam.far);
+ const p=project(0,0,-44);backdrop((1-p.y)*H*.5)
+}
+
+function pocketCamera(dt){
+ // 町の四隅だけでなく、クレーンと屋上の景品も投影して表示範囲を求める。
+ const menu=!$('modeSelect').hidden,ratio=W/H,land=wide9;
+ const center=land?19:28,dist=land?545:2300;
+ const el=(land?clamp(32.4-(ratio-1.45)*14.2,20,35):clamp(51+(ratio-.46)*14,47,58))*PI/180+pitch;
+ const sy=sin(yaw),cy=cos(yaw),se=sin(el),ce=cos(el);
+ const left=edgeL-2,right=W-edgeR+2;
+ let head=menu?(land?max(27,titleT*.67):titleT+5):edgeT;
+ let footLine=H-(menu?(titleB||H*.2)+3:edgeB-3);
+ const room=max(80,footLine-head);
+ if(!land)restY=clamp(((room*160/(right-left))*.83-45*se)/max(.42,ce),75,159);
+ else restY=66;
+ if(state==='ready'&&reframe9)arm.y=restY;
+ let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+ function mark(x,y,z){
+  const deep=sy*x+cy*z,k=dist/(dist-deep*ce-(y-center)*se);
+  const px=(cy*x-sy*z)*k,py=((y-center)*ce-deep*se)*k;
+  minX=min(minX,px);maxX=max(maxX,px);minY=min(minY,py);maxY=max(maxY,py)
+ }
+ for(let n of [-1,1])for(let l of [-1,1]){
+  mark(n*77,land?-2.45:-4.1,l*45);mark(n*77,0,l*45)
+ }
+ // 屋根の上の金具がタイトルや残り時間に隠れないようにする。
+ for(const o of buildings)if(!o.state){
+  mark(o.x,o.pin+.35,o.z);
+  mark(o.x,o.roof+.84,o.z-o.d*.5)
+ }
+ mark(-24,47.5,-36);
+ for(const o of [...towers,...sea])if(active(o))mark(o.x,o.y+o.h*o.rig.scale.y+1,o.z);
+ const ax=arm.x+arm.sx,az=arm.z+arm.sz;
+ for(let s of [-1,1]){
+  mark(ax+s*5,arm.y+5.9,az);
+  mark(ax+s*9.65,arm.y-8,az+4);
+  mark(ax+s*8,arm.y-16.7,az)
+ }
+ const fit=min((right-left)/(maxX-minX),room/max(1,maxY-minY));
+ const step=1-exp(-dt*6);
+ // 広げるときだけゆっくり戻し、下降時の急な画角の変化を防ぐ。
+ fit9=reframe9||!fit9||fit<fit9?fit:mix(fit9,fit,step);
+ const scale=fit9,midX=(left+right)*.5;
+ 
+ const centerY=(head+footLine)*.5+(maxY+minY)*.5*scale;
+ const baseY=land?footLine+minY*scale-.15*max(0,room-(maxY-minY)*scale):centerY;
+ const px=clamp(midX,left-minX*scale,right-maxX*scale);
+ let py=baseY;
+ if(!land){
+  const bias=clamp(room-(maxY-minY)*scale,0,H*.4);
+  py+=bias*.15
+ }
+ reframe9=false;viewWidth=scale*162;
+ const roomAbove=py-maxY*scale-edgeT-48;
+ scopeSpot9=null;
+ if(!land&&!menu&&roomAbove>90){
+  const h=clamp(roomAbove-47,54,113);
+  scopeSpot9={cx:W*.5,cy:edgeT+42+roomAbove*.46,w:min(W*.62,2.22*h,250),h,mag:3}
+ }
+ zoom=mix(zoom,zoomGoal,1-exp(-dt*8));
+ autoZoom=mix(autoZoom,['down','close','up'].includes(state)?1:0,1-exp(-dt*4.6));
+ const ground=groundTop(ax,az);
+ if(!['ready','result'].includes(state))zoomCenter.lerp(V(ax,max(0,ground),az),1-exp(-dt*4.2));
+ const focal=V(0,center,0),dir=V(sy*ce,se,cy*ce);
+ camAim.copy(focal);cam.position.copy(focal).addScaledVector(dir,dist);cam.lookAt(focal);
+ cam.aspect=ratio;cam.fov=atan2(H*.5,scale*dist)*360/PI;
+ cam.near=dist-218;cam.far=dist+195;
+ const tip=projectedShift(zoomCenter.x,zoomCenter.y,zoomCenter.z);
+ const assist=projectedShift(ax,ground+2,az);
+ function projectedShift(x,y,z){
+  const deep=sy*x+cy*z,k=scale*dist/(dist-deep*ce-(y-center)*se);
+  return [(cy*x-sy*z)*k,((y-center)*ce-deep*se)*k]
+ }
+ const push=(land?.03:.045)*autoZoom;
+ const cx=px-tip[0]*(zoom-1)-assist[0]*push,cy9=py+tip[1]*(zoom-1)+assist[1]*push;
+ cam.zoom=zoom+push;cam.setViewOffset(W,H,W*.5-cx,H*.5-cy9,W,H);
+ cam.updateProjectionMatrix();cam.updateMatrixWorld();
+ postU.nearFar.value.set(cam.near,cam.far);
+ const p=project(0,0,-44);backdrop((1-p.y)*H*.5)
+}
+// 縦画面の空いたスペースに照準周辺を拡大。同じ描画結果を再利用する。
+const lensSize9=new T.Vector4(),sample9=new T.Vector4();
+const lens9=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+ uniforms:{...postU,lensBox:{value:lensSize9},crop:{value:sample9}},
+ depthTest:false,depthWrite:false,
+ vertexShader:'uniform vec4 lensBox,crop; varying vec2 p;void main(){p=crop.xy+position.xy*crop.zw;gl_Position=vec4(lensBox.xy+position.xy*lensBox.zw,0.,1.);}',
+ fragmentShader:screenScene.children[0].material.fragmentShader
+}));
+lens9.frustumCulled=false;lens9.visible=false;lens9.renderOrder=10;screenScene.add(lens9);
+let scopeSpot9=null;
+function inspect9(){
+ lens9.visible=false;
+ if(!pocket||wide9||!scopeSpot9||zoomGoal>1.08||zoom>1.08||!['right','wait','back','down'].includes(state))return;
+ const x=crane.position.x,z=crane.position.z;
+ const p=project(x,groundTop(x,z)+.45,z);
+ if(abs(p.x)>1||abs(p.y)>1)return;
+ const {cx,cy,w,h,mag}=scopeSpot9;
+ lensSize9.set(cx*2/W-1,1-cy*2/H,w/W,h/H);
+ sample9.set(.5+.5*p.x,.5+.5*p.y,w/(2*W*mag),h/(2*H*mag));
+ lens9.visible=true
+}
+function scopeFrame9(){
+ if(!lens9.visible)return;
+ const {cx,cy,w,h}=scopeSpot9;
+ fg.save();fg.translate(cx,cy);
+ fg.beginPath();fg.rect(-w/2,-h/2,w,h);fg.fillStyle='#09183f22';
+ fg.lineJoin='round';fg.lineWidth=8;fg.strokeStyle='#0b1e42ce';fg.stroke();
+ fg.lineWidth=2;fg.strokeStyle='#aff6ff';fg.stroke();
+ fg.beginPath();
+ for(let i=0;i<4;i++){
+  fg.moveTo(0,4);fg.lineTo(0,11);fg.rotate(PI/2)
+ }
+ fg.strokeStyle='#1d1c4de3';fg.lineWidth=4;fg.stroke();
+ fg.strokeStyle='#fff594';fg.lineWidth=2;fg.stroke();
+ fg.restore()
+}
+
+let fit9=0,reframe9=true;
+
 function resize(){
- W=innerWidth;H=innerHeight;bar=document.querySelector('footer').getBoundingClientRect().height;portrait=W/H<.88;
+ W=innerWidth;H=innerHeight;mobileLayout();
+ bar=pocket?edgeB:document.querySelector('footer').getBoundingClientRect().height;
+ portrait=pocket?!wide9:W/H<.88;reframe9=true;
  dpr=min(devicePixelRatio||1,low?2.5:2,4096/max(W,H));renderer.setPixelRatio(dpr);renderer.setSize(W,H,false);
  for(const c of [sky,fx]){c.width=round(W*dpr);c.height=round(H*dpr)}
  mainRT.setSize(floor(W*dpr),floor(H*dpr));postU.px.value.set(1/(W*dpr),1/(H*dpr));
@@ -2546,6 +2996,8 @@ resize();addEventListener('resize',resize);
 const project=(x,y,z)=>V(x,y,z).project(cam);
 function camera(dt){
  if(!dragging){yaw*=exp(-dt*2.6);pitch*=exp(-dt*2.6)}
+ if(wide9){landscape10(dt);return}
+ if(pocket){pocketCamera(dt);return}
  const ratio=W/H,el=(portrait?48:clamp(34-(ratio-1.2)*12,20,36))*PI/180+pitch;
  const dir=V(sin(yaw)*cos(el),sin(el),cos(yaw)*cos(el)),forward=V(0,1,0);
  const available=H-bar,top=portrait?143:clamp(H*.078,28,87),usable=available-top-(portrait?38:22);
@@ -2654,17 +3106,21 @@ function refreshClock(){
  $('modeLabel').textContent=limited?'残り時間':'エンドレス';
  $('timeLeft').textContent=value
 }
-function openModes(){
+function openModes(){if(pocket){clearKeys9();closeExtras9()}
  const wasPlaying=$('logo').parentElement!==$('mainMark');
  $('mainMark').append($('logo'));
  $('modeSelect').hidden=false;
- if(state==='result'&&wasPlaying){restart();update(.016);draw(.016)}
+ if(state==='result'&&wasPlaying){restart();update(.016)}
+ if(pocket){mobileLayout();reframe9=true}
+ if(state==='ready'&&wasPlaying){camera(.02);arm.y=restY;draw(.016)}
 }
 function selectMode(mode){
  if($('modeSelect').hidden)return;
  wake();playMode=mode;
  document.querySelector('header').prepend($('logo'));
  $('modeSelect').hidden=true;
+ if(pocket){mobileLayout();reframe9=true}
+ if(wide9)restY=frontHeight10(false);
  restart();last=performance.now()
 }
 $('timed').onclick=()=>selectMode('timed');
@@ -3130,7 +3586,7 @@ function setState(s){
  $('one').classList.toggle('next',s==='ready');$('two').classList.toggle('next',s==='wait'||s==='down');
  $('one').classList.toggle('held',s==='right');$('two').classList.toggle('held',s==='back');
  const msg={ready:tips[0],right:tips[1],wait:tips[2],back:tips[3],down:tips[4],close:'ぎゅっ！',up:'持ち上げ中…',return:held.length?'景品口まで運んでいます':'次のチャンスを狙おう！',release:'景品口に投下！',reset:'アームを戻しています',result:'ゲーム終了'};
- $('hint').innerHTML=msg[s];$('coins').textContent=coins;
+ $('hint').innerHTML=msg[s];$('coins').textContent=coins;if(pocket)switchSides9();
 }
 function press(i){
  wake();if(!$('overlay').hidden||!win.hidden||!$('modeSelect').hidden||expired)return;
@@ -3326,13 +3782,20 @@ function planClaw(){
   if(c<cost){cost=c;turn=a}
  }
 }
+let payout10=1;
 function descend(dt){
- if(layoutTime===0)planClaw();layoutTime+=dt;
+ if(layoutTime===0){
+  planClaw();
+  // 待機位置が低い場合も、下降中の再タップに使える時間を確保する。
+  const y=OPENDEPTH+groundTop(arm.x,arm.z);
+  payout10=wide9?clamp((arm.y-y)/max(1,66-y),.3,1):1
+ }
+ layoutTime+=dt;
  const x=arm.x+arm.sx,z=arm.z+arm.sz,list=nearby(x,z,13);
  for(const o of loose)if(o.state===2&&!o.sleep&&abs(o.x-x)<12+o.ex&&abs(o.z-z)<12+o.ez)list.push(o);
  const boxes=bodiesAt(x,z,list),nextTop=approach(x,z,list);
  let required=max(graspFloor+OPENDEPTH,casingLimit(boxes)),first=null;
- const desired=arm.y-dt*min(portrait?86:42,18+elapsed*(portrait?126:57));
+ const desired=arm.y-dt*payout10*min(portrait?86:42,18+elapsed*(portrait?126:57));
  for(const f of fingers){
   f.a=f.base+turn*smooth(layoutTime/.17);
   const r=fingerLimit(f,fingerPath(f.r,f.lift),boxes);
@@ -3428,7 +3891,7 @@ function beginClose(manual,contact){
   }else if(dist<5&&b.mass<5&&b.cat!=='train'&&!b.air)bump(b,x,z,max(1.65,(6.2-dist)*.61))
  }
  if(clampList.some(e=>e.o.cat==='human'))cheer(true);
- if(manual&&clampList.length===0)$('hint').textContent='ここでストップ！'
+ if(manual&&clampList.length===0){$('hint').textContent='ここでストップ！';if(pocket)switchSides9()}
 }
 function slideContacts(dt){
  for(const f of fingers)f.r=mix(f.from,f.stop,arm.fold);
@@ -3488,7 +3951,7 @@ function grab(){
  }
  startLift=arm.y;slipWindow=0;
  arm.cushion=held.some(e=>compact(e.o));
- travelY=max(startLift+3,...[...towers,...sea].filter(active).map(o=>o.y+o.h+OPENDEPTH+2.21),restY,arm.depth+29,held.length?max(...held.map(e=>e.hang+28)):0);
+ travelY=max(startLift+3,...[...towers,...sea].filter(active).map(o=>o.y+o.h+OPENDEPTH+2.21),wide9?66:restY,arm.depth+29,held.length?max(...held.map(e=>e.hang+28)):0);
  setState('up');
 }
 // 保持中も質量中心・慣性・直前の速度を記録。爪が離れた後も同じ速度で積分する。
@@ -3627,7 +4090,7 @@ function carry(dt){
 function advance(dt){
  elapsed+=dt;
  const vx=arm.vx,vz=arm.vz;
- const overhead=[...towers,...sea].reduce((h,o)=>active(o)?max(h,OPENDEPTH+o.y+o.h*o.rig.scale.y+1.78):h,restY);
+ const overhead=wide9?crossing10():[...towers,...sea].reduce((h,o)=>active(o)?max(h,OPENDEPTH+o.y+o.h*o.rig.scale.y+1.78):h,restY);
  if(['right','back','wait'].includes(state))arm.y=mix(arm.y,overhead,1-exp(-dt*7));
  if(state==='ready'){arm.y=mix(arm.y,overhead,1-exp(-dt*5));arm.x=hole.x;arm.z=hole.z}
  if(state==='right'){
@@ -3673,9 +4136,14 @@ function advance(dt){
    if(e.entered&&o.y+2*o.ey+(o.pin?max(0,o.pin-o.h):0)<0){delivering.splice(i,1);award(o)}
   }
 
+  // 景品が爪から離れた後、落下を追う画面に合わせて空のアームを待機位置へ戻す。
+  if(wide9&&!held.length&&elapsed>.34){
+   const span=max(.98,sqrt(max(0,travelY-restY)*.081));
+   arm.y=mix(travelY,restY,smooth((elapsed-.34)/span))
+  }
   if(elapsed>.41&&!delivering.length&&!loose.some(o=>o.state===2&&o.inTransit&&o.life<3.4&&hypot(o.x-hole.x,o.z-hole.z)<hole.r+4)){
    loose=loose.filter(o=>o.state===2);
-   if(caughtCount){celebrate();fanfare()}else{tone(340,.39,.14,'triangle',173);$('hint').textContent='惜しい！'}
+   if(caughtCount){celebrate();fanfare()}else{tone(340,.39,.14,'triangle',173);$('hint').textContent='惜しい！';if(pocket)switchSides9()}
    setState('reset');landing=arm.y
   }
  }else if(state==='reset'){
@@ -3704,7 +4172,19 @@ function redrawCrane(){
  const tag=$('tag');tag.hidden=!['right','wait','back','down','close'].includes(state);
  if(!tag.hidden){
   const p=project(x,y+1.6,z),o=choose(x,z);if(!o){tag.hidden=true;return}
-  tag.style.left=clamp((p.x+1)*.5*W,82,W-82)+'px';let sy=(1-p.y)*.5*H;tag.style.top=clamp(sy+(sy>H-bar-110?-54:26),75,H-bar-89)+'px';
+  const sy=(1-p.y)*.5*H;
+  if(pocket){
+   const margin=min(109,(W-edgeL-edgeR)*.43);
+   if(!wide9&&scopeSpot9&&zoomGoal<=1.08&&zoom<=1.08&&state!=='close'){
+    tag.style.left=scopeSpot9.cx+'px';
+    tag.style.top=(scopeSpot9.cy+scopeSpot9.h*.5-3)+'px'
+   }else{
+   tag.style.left=clamp((p.x+1)*.5*W,edgeL+margin,W-edgeR-margin)+'px';
+   tag.style.top=clamp(sy+(sy>H-bar-52?-40:18),edgeT+1,H-bar-26)+'px'
+   }
+  }else{
+   tag.style.left=clamp((p.x+1)*.5*W,82,W-82)+'px';tag.style.top=clamp(sy+(sy>H-bar-110?-54:26),75,H-bar-89)+'px'
+  }
   const txt=o.name+' <span>'+'★'.repeat(o.stars)+'</span>';if(tag.innerHTML!==txt)tag.innerHTML=txt
  }
 }
@@ -3884,7 +4364,7 @@ function selectWin(i){
  turnYaw=turnModel.startYaw;turnPitch=turnModel.startPitch;
  winTouches.clear();zoomSpin(1)
 }
-function showWin(recent=false,index=0){
+function showWin(recent=false,index=0){if(pocket){clearKeys9();closeExtras9()}
  const items=recent?collection.slice(-caughtCount):collection;
  if(!items.length)return;
  autoWin=recent;winSet=groupPrizes(items);
@@ -3906,7 +4386,7 @@ function leaveWin(){
  winTouches.clear();winSet=[];win.hidden=true;winPending=false;last=performance.now();
  for(const el of document.querySelectorAll('header,footer,#overlay,#album'))el.inert=false;
  if(!album.hidden)$('overlay').inert=true;
- if(autoWin)$('one').focus({preventScroll:true});else winFocus?.focus({preventScroll:true})
+ if(autoWin&&!pocket)$('one').focus({preventScroll:true});else winFocus?.focus({preventScroll:true})
 }
 $('winClose').onclick=$('winOk').onclick=leaveWin;
 win.onclick=e=>{if(e.target===win)leaveWin()};
@@ -4008,7 +4488,7 @@ function bonus(){
  if(collection.some(o=>o.goldie))r.push(['金色の奇跡',3000]);
  return r
 }
-function panel(title,body,label,side=false,end=false){
+function panel(title,body,label,side=false,end=false){if(pocket){clearKeys9();closeExtras9()}
  $('overlay').hidden=false;$('overlay').classList.toggle('side',side);
  $('panel').innerHTML=(end?'':'<button class="close" aria-label="閉じる">×</button>')+'<h2>'+title+'</h2>'+body+'<button class="action">'+label+'</button>';
  $('panel').scrollTop=0;$('panel').querySelector('.action').onclick=end?openModes:hide;
@@ -4071,11 +4551,11 @@ addEventListener('keydown',e=>{
   }
   return
  }
- if(e.code==='Escape'){hide();return}
+ if(e.code==='Escape'){closeExtras9();hide();return}
  if(!album.hidden){if(albumIndex>=0&&['ArrowRight','ArrowLeft'].includes(e.code)){e.preventDefault();albumView((albumIndex+groups.length+(e.code==='ArrowRight'?1:-1))%groups.length)}return}
  let i=keyNum(e.code);if(i){e.preventDefault();if(!e.repeat)press(i)}});
 addEventListener('keyup',e=>release(keyNum(e.code)));
-addEventListener('blur',()=>{release(1);release(2);dragging=false;touches.clear()});
+addEventListener('blur',()=>{if(pocket){clearKeys9();return}release(1);release(2);dragging=false;touches.clear()});
 const view=$('view'),touches=new Map();
 function aimAt(x,y){
  let ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(x/W*2-1,1-y/H*2),cam);
@@ -4097,6 +4577,119 @@ view.onpointermove=e=>{
 };
 view.onpointerup=view.onpointercancel=view.onlostpointercapture=e=>{touches.delete(e.pointerId);dragging=!!touches.size};
 view.ondblclick=e=>{if(zoomGoal>1.3)resetCam();else{aimAt(e.clientX,e.clientY);zoomGoal=2.43}};
+// 画面の左右で操作する。押した側を記憶し、ドラッグで反対側に移っても切り替えない。
+const glow9=$('glow9'),pc9={start:view.onpointerdown,move:view.onpointermove,end:view.onpointerup,dbl:view.ondblclick,help:$('help').onclick};
+let hold9=null,gesture9=false,tipTimer9=0;
+switchSides9=()=>{
+ if(!pocket)return;
+ clearTimeout(tipTimer9);
+ const single=gesture9||!['ready','right','wait','back'].includes(state);
+ guide9.dataset.step=state;guide9.classList.toggle('single9',single);
+ $('first9').textContent=state==='right'?'離すと止まる':state==='ready'?'左半分を長押し':'位置決定 ✓';
+ $('second9').textContent=state==='back'?'離すと下降':'右半分を長押し';
+ $('single9').textContent=!single?'':gesture9?'2本指で視点移動・ピンチで拡大':state==='down'?'右半分をタップで今すぐつかむ！':$('hint').textContent
+};
+function tip9(msg){
+ clearTimeout(tipTimer9);guide9.classList.add('single9');$('single9').textContent=msg;
+ tipTimer9=setTimeout(switchSides9,1080)
+}
+function forget9(){
+ if(hold9)clearTimeout(hold9.timer);
+ hold9=null;glow9.className=''
+}
+clearKeys9=()=>{
+ forget9();gesture9=false;touches.clear();dragging=false;clearTimeout(tipTimer9);
+ // 画面回転や着信による中断では勝手に下降させない。
+ if(state==='right')release(1);
+ else if(state==='back'){arm.vz=0;setState('wait')}
+ if(pocket)switchSides9()
+};
+function commit9(h){
+ if(!h||h!==hold9||h.live||h.start!==state||gesture9||!pocket)return;
+ h.live=true;press(h.side)
+}
+view.onpointerdown=e=>{
+ if(!pocket)return pc9.start(e);
+ e.preventDefault();
+ if(!extras9.hidden){closeExtras9();return}
+ if(!win.hidden||!$('overlay').hidden||!$('modeSelect').hidden||!album.hidden||expired||e.button!==0)return;
+ if(hold9?.live||touches.size>=2)return;
+ view.setPointerCapture(e.pointerId);
+ touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(touches.size===2){
+  forget9();dragging=gesture9=true;switchSides9();
+  const [a,b]=touches.values();if(zoomGoal<1.16)aimAt((a.x+b.x)*.5,(a.y+b.y)*.5);
+  return
+ }
+ if(gesture9)return;
+ const side=e.clientX<W*.5?1:2;
+ const h=hold9={side,id:e.pointerId,start:state,live:false,timer:0};
+ if(!['ready','wait','down'].includes(state))return;
+ if((side===1)!==(state==='ready')){
+  tip9(state==='ready'?'まずは左半分を長押し →':state==='wait'?'次は右半分を長押し ↑':'右半分をタップで今すぐつかむ！');
+  return
+ }
+ switchSides9();
+ glow9.className=side===1?'left9':'right9';
+ // ピンチの2本目を待つ。短いタップは離した時点ですぐ確定する。
+ h.accept=true;h.timer=setTimeout(()=>commit9(h),state==='down'?58:110)
+};
+view.onpointermove=e=>{
+ if(!pocket)return pc9.move(e);
+ const a=touches.get(e.pointerId);if(!a)return;
+ const two=gesture9&&touches.size===2,d=two?gap():0;
+ const dx=(e.clientX-a.x)*.5,dy=(e.clientY-a.y)*.5;
+ a.x=e.clientX;a.y=e.clientY;
+ if(!two)return;
+ zoomGoal=clamp(zoomGoal*gap()/d,1,6);
+ if(zoomGoal>1.21){
+  const scale=max(viewWidth*zoom,1);
+  zoomCenter.x=clamp(zoomCenter.x-dx*162/scale,-72,72);
+  zoomCenter.z=clamp(zoomCenter.z-dy*(wide9?326:218)/scale,-41,41)
+ }else{
+  yaw=clamp(yaw-dx*.004,-.436,.436);
+  pitch=clamp(pitch+dy*.003,-.136,.19)
+ }
+};
+view.onpointerup=view.onpointercancel=view.onlostpointercapture=e=>{
+ if(!pocket)return pc9.end(e);
+ if(!touches.delete(e.pointerId))return;
+ if(hold9?.id===e.pointerId){
+  if(e.type!=='pointerup'){clearKeys9();return}
+  const h=hold9;
+  if(h.accept&&!h.live)commit9(h);
+  forget9();
+  if(h.live)release(h.side)
+ }
+ if(gesture9&&!touches.size){dragging=gesture9=false;switchSides9()}
+};
+view.ondblclick=e=>{if(pocket)e.preventDefault();else pc9.dbl(e)};
+view.oncontextmenu=e=>{if(pocket)e.preventDefault()};
+more9.onclick=()=>{
+ if(!extras9.hidden){closeExtras9();return}
+ if(hold9||gesture9)return;
+ extras9.hidden=false;more9.setAttribute('aria-expanded','true')
+};
+document.addEventListener('pointerdown',e=>{
+ if(pocket&&!extras9.hidden&&e.target.closest('header')&&!more9.contains(e.target))closeExtras9()
+},true);
+$('full9').onclick=async()=>{
+ closeExtras9();
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else await document.documentElement.requestFullscreen()
+ }catch{tip9('このブラウザでは全画面にできません')}
+};
+document.addEventListener('fullscreenchange',()=>{
+ $('full9').setAttribute('aria-label',document.fullscreenElement?'全画面を終了':'全画面表示');
+ requestAnimationFrame(resize)
+});
+$('help').onclick=()=>{
+ if(!pocket)return pc9.help();
+ panel('遊び方','<p><strong>① 画面の左半分を長押し →</strong><br>右に進み、離したところで止まります。</p><p><strong>② 画面の右半分を長押し ↑</strong><br>奥に進み、離すと下降します。下降中に右半分をもう一度タップすると、その場で爪が閉じます。</p><p>十字を狙いたい景品に合わせよう。電車や建物は屋根の金具が目印！</p><p><strong>視点の操作</strong><br>2本指を同時に置いて動かすと回転。指を広げると拡大し、そのまま視点を移動できます。縦画面で上に余白があると、狙っている場所が自動で3倍に拡大されます。右上の設定から元の大きさに戻せます。</p><p>3分モードは時間内に高得点を狙おう。エンドレスモードは時間制限なし。上の一時停止から終了して結果をシェアできます。</p><p>獲得した景品の★の数だけコインが増えます。金の生る木は10枚、福の神・大黒天は30枚！　箱のアイコンからコレクションを開けます。</p>','ゲームに戻る')
+};
+if(pocket)switchSides9();
+
 for(let p of people)p.original={x:p.x,y:p.y,z:p.z,k:p.k,seat:p.seat,yaw:p.yaw,mode:p.mode};
 const tempQ=new T.Quaternion(),tmp=V();
 function sync(){
@@ -4159,7 +4752,7 @@ function draw(dt){
   ao.visible=true;for(const m of meshes)m.material=mats[m.userData.k]
  }
  beamScene();renderer.setRenderTarget(mainRT);renderer.render(scene,cam);
- renderer.setRenderTarget(null);renderer.render(screenScene,screenCam);drawFX(dt);frame++
+ renderer.setRenderTarget(null);inspect9();renderer.render(screenScene,screenCam);drawFX(dt);scopeFrame9();frame++
 }
 function update(dt,realDelta=dt){
  if(playMode==='timed'&&!expired&&state!=='result'){
@@ -4170,9 +4763,10 @@ function update(dt,realDelta=dt){
  const steps=min(5,max(1,Math.ceil(dt*60)));for(let k=0;k<steps;k++){advance(dt/steps);dropSim(dt/steps)}
 }
 let last=performance.now(),frameCost=16;resetFingers();resetEvents();
-document.addEventListener('visibilitychange',()=>{last=performance.now()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&pocket)clearKeys9();last=performance.now()});
 addEventListener('resize',()=>{
  if(!$('modeSelect').hidden){camera(.016);arm.y=restY;draw(.016)}
+ else if(pocket&&(!win.hidden||!$('overlay').hidden))draw(.016)
 });
 function loop(t){
  const ms=t-last,dt=min(.0833,max(.00001,ms*.001));last=t;if(ms>2)frameCost=mix(frameCost,min(ms,160),.075);
@@ -4182,7 +4776,7 @@ function loop(t){
  }else if(audio){motor.gain.setTargetAtTime(0,audio.currentTime,.04);engine.gain.setTargetAtTime(0,audio.currentTime,.04)}
  requestAnimationFrame(loop)
 }
-$('load').textContent='クレーンを起動中…';update(.016);camera(.02);arm.y=restY;draw(.016);openModes();$('loading').hidden=true;
+$('load').textContent='クレーンを起動中…';update(.016);openModes();$('loading').hidden=true;
 requestAnimationFrame(loop);
 }
 </script>
