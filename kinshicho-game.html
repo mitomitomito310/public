@@ -373,6 +373,46 @@ body:has(#modeSelect:not([hidden])) :is(header,footer,#tag,#news,#award){visibil
 .wide9 .rail{height:4px}
 .wide9 #mainMark{width:min(43vw,67dvh,404px)}
 
+/* モードと独立した、スマホ用の表示切り替え。 */
+#display11{display:none}
+.touch9 #display11{position:absolute;display:flex;flex-direction:column;align-items:center;z-index:1}
+.wide9 #display11{right:calc(var(--sr) + 5px);top:calc(var(--st) + 6px);align-items:flex-end}
+.touch9:not(.wide9) #display11{top:calc(var(--st) + 6.2dvh + min(24vw,15dvh,123px) + 9px);left:50%;transform:translateX(-50%)}
+#wideStart11{display:flex;align-items:center;justify-content:center;gap:.46em;color:#fff;font-weight:900;font-size:clamp(13px,3.7vw,18px);letter-spacing:.02em;line-height:1;white-space:nowrap;padding:0 1.05em 0 .8em;min-height:45px;border:2px solid #e8fbff;background:linear-gradient(#244879,#102044);border-radius:99px;box-shadow:0 3px 0 #08264c,0 4px 12px #06153966,inset 0 0 9px #009dff6b;touch-action:manipulation}
+#wideStart11 b{font-size:.85em;padding:.36em .52em;border-radius:6px;background:linear-gradient(#fff3a5,#ffbd27);color:#422138}
+#wideStart11 svg{width:1.63em;height:1.63em;stroke-width:1.8;stroke:#88f6ff}
+#wideStart11:active{transform:translateY(2px)}
+#wideStart11[aria-pressed=true] b{display:none}
+.wide9 #wideStart11{font-size:clamp(11px,1.68vw,15px);min-height:clamp(36px,10dvh,46px);gap:.38em;padding:0 .85em}
+#displayNote11{margin-top:9px;padding:9px 12px;line-height:1.5;background:#0e1f42f5;border:1px solid #dbf5ff;border-radius:13px;box-shadow:0 4px 12px #10133344;font-size:12px;text-align:center;width:min(264px,84vw);text-wrap:balance}
+.wide9 #displayNote11{width:min(233px,42vw)}
+@media(orientation:landscape) and (max-width:680px){
+ .wide9 #mainMark{width:min(37vw,62dvh)}
+ .wide9 #wideStart11{font-size:clamp(10px,1.9vw,12px);padding:0 .65em}
+ .wide9 #display11{right:var(--sr);top:calc(var(--st) + 3px)}
+}
+@media(orientation:landscape) and (max-width:540px){
+ .wide9 #wideStart11 svg{display:none}
+ .wide9 #mainMark{width:34vw}
+ .wide9 #wideStart11{padding-inline:.48em;gap:.28em}
+}
+@media(orientation:portrait) and (max-height:662px){
+ .touch9:not(.wide9) #modeSelect{padding-top:var(--st)}
+ .touch9:not(.wide9) #mainMark{margin-top:0;width:min(83vw,51dvh)}
+ .touch9:not(.wide9) #display11{top:calc(var(--st) + min(22vw,13.8dvh) + 7px)}
+ .touch9:not(.wide9) #wideStart11{min-height:38px;font-size:13px}
+}
+#guide9,#hint,#news,#award{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans CJK JP","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.touch9 #guide9 .half9{min-width:0}
+.touch9 #guide9 #single9{letter-spacing:.01em;white-space:normal;line-height:1.16;text-wrap:balance}
+.touch9 #guide9[data-step="close"] #single9{color:#ffb4d0}
+.touch9 #guide9[data-step="return"] #single9{color:#81faff}
+.touch9 #guide9[data-step="reset"] #single9{color:#fff3a8}
+@media(max-width:420px) and (orientation:portrait){
+ .touch9:not(.wide9) .half9{font-size:clamp(10.5px,2.88vw,12px)}
+}
+.touch9 #news{white-space:normal;text-align:center;text-wrap:balance}
+
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
 </head>
@@ -452,6 +492,13 @@ body:has(#modeSelect:not([hidden])) :is(header,footer,#tag,#news,#award){visibil
 
 <div id="modeSelect" hidden role="dialog" aria-modal="true" aria-label="ゲームモードを選ぶ">
  <div id="mainMark"></div>
+ <div id="display11">
+  <button type="button" id="wideStart11" aria-label="推奨：横全画面にする" aria-pressed="false">
+   <svg viewBox="0 0 26 22" aria-hidden="true"><rect x="1.7" y="3.5" width="22.6" height="15" rx="3"/><path d="M6 10V7.6h3M17 7.6h3V10M6 12v2.4h3m8 0h3V12"/></svg>
+   <b>推奨</b><span>横全画面にする</span>
+  </button>
+  <div id="displayNote11" role="status" hidden></div>
+ </div>
  <div id="modes">
   <button id="timed" class="choice">
    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 4h8m-4 0v5m12 4 3-3m-2-2 4 4"/><circle cx="24" cy="27" r="16.8"/><path fill="currentColor" stroke="none" d="M24 15v12l10.4 6A12 12 0 0 0 24 15"/><path d="M24 27l-7-5"/></svg>
@@ -1225,7 +1272,7 @@ function startBlaze(o){
  if(!o)return;
  burning=o;blaze.visible=true;blazeEnd=time+49;
  o.baseName=o.name;o.oldStars=o.stars;o.stars=5;o.name='炎上中の'+o.name;o.burning=true;
- announce('火災発生！　'+o.baseName+'　★★★★★')
+ announce('🔥 火事だよ！ '+o.baseName+'　★★★★★')
 }
 function quench(){
  if(burning){burning.stars=burning.oldStars;burning.name=burning.baseName;burning.burning=false}
@@ -1256,16 +1303,16 @@ function events(dt){
   const o=(beastIndex++%2)?giant:dino,side=beastIndex%2?1:-1;nextBeast=Infinity;
   if(spawnGuest(o,side>0?47:-33,55)){
    threat=o;heroTime=time+15;
-   announce((o===giant?'巨人':'恐竜')+'が出現！　★★★★★');tone(152,.84,.25,'triangle',53)
+   announce((o===giant?'巨人':'恐竜')+'キタ〜っ！😳 ★★★★★');tone(152,.84,.25,'triangle',53)
   }
  }
  if(time>=heroTime&&threat?.state!==1){
   heroTime=Infinity;
-  if(threat&&!threat.hidden&&(threat.state===0||threat.state===2)&&spawnGuest(hero,threat.x>0?63:-12,47))announce('巨大ヒーロー・暁、参上！　★★★★★')
+  if(threat&&!threat.hidden&&(threat.state===0||threat.state===2)&&spawnGuest(hero,threat.x>0?63:-12,47))announce('巨大ヒーロー暁、爆誕っ⚡ ★★★★★')
  }
  if(time>=nextCap){
   nextCap=Infinity;
-  if(spawnGuest(mushroom,24,58))announce('交差点にキノコ出現！　★★★★★')
+  if(spawnGuest(mushroom,24,58))announce('交差点のキノコ、デカすぎん？🍄 ★★★★★')
  }
  if(time>=nextFire){
   nextFire=Infinity;
@@ -1832,7 +1879,7 @@ function changeLine(next){
    o.ex=o.ey=o.ez=undefined
   }
   trainClock=7.9;expressUntil=time+55;
-  announce(next===rainCars?'虹色の電車が到着！　七色に光る特別編成':'超満員電車！　屋根にも窓にも乗客がぎっしり')
+  announce(next===rainCars?'虹色電車キタ〜！ 七色に光ってるっ🌈':'超満員すぎ！ 屋根にも窓にも人いるんだけど🚃')
  }else{trainClock=5.62;expressUntil=0}
 }
 
@@ -1941,7 +1988,7 @@ function startSea(k){
  const sign6=Math.random()<.5?1:-1;
  if(!arrive(o,-65.4*sign6,24,-34,54))return;
  o.dir6=sign6;seaMotion(o);
- announce('北口のビルに巨大'+(k?'イカ':'タコ')+'！　頭を狙おう')
+ announce('北口の屋上に巨大'+(k?'イカ':'タコ')+'！ 頭を狙ってこっ💥')
 }
 
 // 水面は三枚の連続する格子。交差点もひとつの流れにする。
@@ -2062,7 +2109,7 @@ function startRiver(){
   if(!arrive(o,0,.14,0,55))continue;
   o.growing=true;o.rig.position.set(0,0,0);o.g.visible=false
  }
- announce('大通りが川に！　巨大魚の大群がやってくる');
+ announce('え、道路が川に!? 巨大魚めっちゃいる〜🐟');
  for(let i=0;i<4;i++)tone(230+i*83,.16,.067,'sine',515+i*115,i*.1)
 }
 function swimRiver(dt){
@@ -2163,7 +2210,7 @@ function startSeason(which){
    if(p){p.air=3;p.hidden=true}
    o.index4=i
   });
-  announce('ハロウィンパレード！　仮装した住民が大集合')
+  announce('仮装ガチ勢きたっ🎃 ハロウィンパレード！')
  }else if(which===7||which===11){
   const cash=which===11;lastBloom=time;
   let n=0;
@@ -2172,20 +2219,20 @@ function startSeason(which){
    const j=floor(i/2),x=blossomX[j+(j>=5?1:0)+(j>=10?1:0)];
    if(arrive(o,x,.13,j%2?32.96:20.13,32)){o.delay=.105*j;o.growing=true;o.rig.scale.setScalar(.015);o.yaw=j%2?.25:-.27;n++}
   }
-  if(n)announce(cash?'金の生る木が出現！　1本で +10コイン':'桜がいっせいに満開！　春の並木道')
+  if(n)announce(cash?'金の生る木だっ💰 1本で +10コイン！':'桜、満開じゃん！ かわいすぎ〜🌸')
  }else if(which===8){
   let n=0;
   booths.forEach((o,i)=>{
    if(arrive(o,boothX[i],.13,32.84,32)){o.delay=.121*i;o.growing=true;o.rig.scale.setScalar(.014);n++}
   });
-  if(n)announce('縁日の屋台がずらり！　全6種類を集めよう')
+  if(n)announce('屋台いっぱい！ 全6種コンプしよっ🍧')
  }else if(which===9){
   teamX=active(dino)&&dino.x<0?-5.9:-14.55;
   let n=0;
   for(let o of team)if(arrive(o,teamX+o.offset,.15+o.row*.687,26.51,32)){
    o.delay=o.row*.31;o.growing=true;o.rig.scale.setScalar(.009);n++
   }
-  if(n)announce('人間ピラミッドに挑戦！　10段・55人の大技')
+  if(n)announce('10段に55人!? 人間ピラミッドすごっ👏')
  }else if(which===10){
   const sites=[[-57,-44,-64,-36],[57,66,46,37]];
   towers.forEach((o,i)=>{
@@ -2196,7 +2243,7 @@ function startSeason(which){
    }
    if(arrive(o,spot,.11,26.52,29)){o.delay=i*.44;o.growing=true;o.rig.scale.setScalar(.012)}
   });
-  announce('東京スカイツリー＆東京タワー出現！　頂上の金具を狙おう')
+  announce('スカイツリー＆東京タワー🗼 てっぺんの金具だよっ！')
  }
 }
 function seasonStep(o,t,a,dt){
@@ -2313,7 +2360,7 @@ function startShow(which){
   festEnd=time+50;drumAt=time;beatN=0;
   arrive(mikoshi,-53,.16,23.9,33);arrive(dashi,-66,.15,24.2,33);
   lampsFest.forEach((o,i)=>arrive(o,-51+13*(i%9),4.35,i<9?19.4:32.74,33));
-  announce('錦糸町まつり！　神輿・山車・提灯を狙おう');break
+  announce('錦糸町まつり🏮 神輿も山車も提灯もゲトろっ！');break
  }
  case 1:{
   if(!arrive(saucer,-21,20,29.4,28))return;
@@ -2323,7 +2370,7 @@ function startShow(which){
   for(const o of [...(source?[source]:[]),...bystanders(beamX,beamZ,5)]){
    o.air=1;o.liftStart=[o.x,o.y,o.z];o.mode=3;suspended.push(o)
   }
-  announce('UFO 接近！　光の中の景品もつかめる');tone(282,1.27,.16,'sine',1120);break
+  announce('UFOキタ〜っ🛸 光の中の景品も狙えるよ！');tone(282,1.27,.16,'sine',1120);break
  }
  case 2:{
   let n=0;
@@ -2332,22 +2379,22 @@ function startShow(which){
    if(!arrive(o,b.x+(i%3-1)*1.83,b.state?.14:b.roof+.42,b.state?16.6:9.3,31+i*.097))return;
    o.origin=[o.x,o.y,o.z];o.delay=(i%7)*.55+floor(i/7)*.11;n++
   });
-  if(n)announce('屋根から猫の大群！　まとめ取りのチャンス');break
+  if(n)announce('にゃんこ大集合〜っ🐾 まとめ取りチャンス！');break
  }
  case 3:{
   if(!arrive(balloon,40,16,26,32))return;
   riders.length=0;
   for(const p of bystanders(41,17,3)){p.air=2;p.mode=3;riders.push(p)}
-  announce('巨大アドバルーン！　住民ごとつかもう');break
+  announce('巨大風船だっ🎈 住民ごといっちゃお！');break
  }
  case 4:{
   let n=0;
   flock.forEach((o,i)=>{if(arrive(o,67-1.57*floor(i/2),.14,29.2+(i%2)*1.23,39))n++});
-  if(n)announce('ペンギン大行進！　王冠は ★★★★★');break
+  if(n)announce('ペンギンの行列かわいすぎ🐧 王冠は ★★★★★');break
  }
  case 5:{
   if(!arrive(deity,-27,13,24,27))return;
-  announce('福の神・大黒天！　獲得で +30コイン');tone(1090,.71,.12,'sine',1630);break
+  announce('大黒天きたっ！ ゲットで +30コイン💰');tone(1090,.71,.12,'sine',1630);break
  }
  }
 }
@@ -2754,13 +2801,13 @@ function mobileLayout(){
  if(!pocket&&!was)return;
  const root=document.documentElement,head=document.querySelector('header'),foot=document.querySelector('footer');
  root.classList.toggle('touch9',pocket);root.classList.toggle('wide9',wide9);
- if(was!==pocket||wide9!==wideWas){clearKeys9();closeExtras9();if(pocket||was){zoomGoal=zoom=1;yaw=pitch=autoZoom=0;zoomCenter.set(0,0,0)}}
+ if(was!==pocket||wide9!==wideWas){clearKeys9();closeExtras9();if(pocket||was){free11=false;zoomGoal=zoom=$('modeSelect').hidden?startZoom11:1;yaw=pitch=autoZoom=0;zoomCenter.set(0,0,0)}}
  if(was!==pocket){
   if(pocket){
    head.insertBefore($('shelf'),$('sound'));
    extras9.prepend(document.querySelector('.viewset'));
    extras9.append($('help'));
-   $('full9').hidden=!(document.fullscreenEnabled&&root.requestFullscreen)
+   $('full9').hidden=!canFull11()
   }else{
    foot.prepend($('shelf'));foot.append(document.querySelector('.viewset'));head.insertBefore($('help'),more9)
   }
@@ -2782,23 +2829,145 @@ function frontHeight10(menu){
  const el=angle10(),bottom=menu?H-titleB+23:H-edgeB-10;
  return clamp(((bottom-(menu?23:edgeT+6))*152/W-7*sin(el))/cos(el)-7,35,66)
 }
-function crossing10(){
- // 近づく屋上に合わせてワイヤーを巻き、低い場所では余白を小さく保つ。
- const x=arm.x,z=arm.z;
- const base=max(min(restY,38),restY-max(0,hole.z-z)*.29);
- let goal=base;
- function clear(o,high){
-  if(high+OPENDEPTH+1.25<=base)return;
-  const dx=max(0,abs(x-o.x)-o.w*.5),dz=max(0,abs(z-o.z)-o.d*.5);
-  const gap=hypot(dx,dz);
-  const w=smooth((29-gap)/15);
-  goal=max(goal,mix(base,high+OPENDEPTH+1.25,w))
+// プレイ開始時は町幅のおよそ半分。メニューの全景とは別に、照準に沿って追う。
+const startZoom11=1.96;
+let free11=false,scale11=0,offsetX11=0,offsetY11=0,ground11=0;
+function limits11(){
+ const top=pocket?edgeT+3:portrait?150:clamp(H*.12,54,114);
+ const bottom=H-bar-(pocket?10:66);
+ return [top,max(top+110,bottom)]
+}
+function angle11(){
+ return (portrait?51:clamp(31+(W/H-1.75)*6,30,41))*PI/180
+}
+function standby11(){
+ const [top,bottom]=limits11(),el=angle11();
+ const room=(bottom-top-8)*152/(W*startZoom11);
+ return clamp((room-5.8*sin(el))/cos(el)-6.5,24.6,portrait?127:54)
+}
+function clearance11(x,z){
+ // 移動方向の先も含めて爪の掃く範囲を見る。屋根に届く前にワイヤーを巻き取る。
+ let goal=restY;
+ const px=x+arm.vx*.13,pz=z+arm.vz*.13;
+ function clear(o,h){
+  const height=h+OPENDEPTH+1.6;
+  if(height<=goal)return;
+  const dx=max(0,abs(px-o.x)-o.w*.5),dz=max(0,abs(pz-o.z)-o.d*.5);
+  const d=hypot(dx,dz);
+  if(d>23)return;
+  goal=max(goal,mix(restY,height,smooth((23-d)/12)))
  }
- for(const o of buildings)if(active(o))clear(o,o.pin);
- for(const o of [...towers,...sea,saucer,balloon,deity])if(active(o))clear(o,o.y+o.h*(o.rig?.scale.y||1));
+ for(const o of statics)if(active(o)&&!o.hiddenTrack){
+  const h=o.y+(o.pin||o.h);
+  if(h>=restY-OPENDEPTH-1.6)clear(o,h)
+ }
+ for(const o of railLine)if(active(o)&&!o.hiddenTrack)clear(o,o.y+max(5,o.pin||0)+(railLine===rushCars?1.7:0));
  for(const o of debris)if(o.state===2)clear(o,top(o));
  return goal
 }
+function playCamera11(dt){
+ const snap=reframe9||!scale11;
+ const [top,bottom]=limits11(),room=bottom-top;
+ restY=standby11();
+ if(snap&&state==='ready')arm.y=clearance11(arm.x,arm.z);
+ const x=arm.x+arm.sx,z=arm.z+arm.sz,ground=groundTop(x,z);
+ const el=angle11()+pitch,se=sin(el),ce=cos(el),sy=sin(yaw),cy=cos(yaw);
+ const center=portrait?26:18,dist=portrait?1920:1220;
+ function proj(x,y,z){
+  const d=sy*x+cy*z,k=dist/(dist-d*ce-(y-center)*se);
+  return [(cy*x-sy*z)*k,((y-center)*ce-d*se)*k]
+ }
+ const lerp=(v,goal,speed)=>snap?goal:mix(v,goal,1-exp(-dt*speed));
+ zoom=lerp(zoom,zoomGoal,8);
+ if(zoomGoal<1.08)free11=false;
+ const manual=free11&&zoomGoal>startZoom11+.09&&['ready','wait'].includes(state);
+ const head=proj(x,arm.y+6.1,z),spot=proj(x,ground+.5,z);
+ const width=proj(76,0,44)[0]-proj(-76,0,44)[0];
+ const unit=(W-8)/max(148,width);
+ const desired=unit*zoom;
+ const raised=['up','return','release','reset'].includes(state);
+ const lifting=state==='up',dropping=state==='release';
+ ground11=lerp(ground11,ground,ground>ground11?6:14);
+ const base=proj(x,min(ground+.65,ground11+.75),z);
+ const front=proj(0,0,44);
+ const fall=dropping?smooth((elapsed-.22)/1.15):0;
+ const load=held.length?held:delivering;
+ let hang=0;
+ if(raised)for(const e of load)hang=max(hang,e.hang+2);
+ // 優先順位は真下の狙い、爪、運搬中の景品。上昇時だけ少し引いて帰路を見せる。
+ let reach=head[1]-base[1]+2;
+ if(raised){
+  const cargo=head[1]-proj(x,arm.y-max(22,hang),z)[1]+2;
+  
+  reach=max(cargo,min(head[1]-proj(x,0,z)[1]+1,room/(unit*1.43)));
+  if(dropping||state==='reset')reach=max(reach,head[1]-front[1]+1);
+  if(lifting)reach=mix(head[1]-base[1]+1,reach,smooth(elapsed/.52));
+  if(state==='return'){
+   const roomAtHole=head[1]-front[1];
+   reach=mix(reach,max(reach,roomAtHole*.88),smooth((elapsed/max(.1,travelT)-.66)/.34))
+  }
+ }
+ const nearFront=smooth((z-28)/10);
+ if(!portrait&&!raised)reach=max(reach,(head[1]-front[1]+.38)*nearFront);
+ const fit=room/max(8,reach);
+ const target=zoom>startZoom11+.09||manual?desired:clamp(fit,unit*.81,desired);
+ const prevScale=scale11;
+ scale11=lerp(scale11,target,target<scale11?8:4.3);
+ const sc=scale11;
+ // 画角が変わるときにも、画面の中央が横へ飛ばないよう投影中心を再計算。
+ if(!snap){
+  offsetX11=W*.5+(offsetX11-W*.5)*sc/prevScale;
+  offsetY11=(top+bottom)*.5+(offsetY11-(top+bottom)*.5)*sc/prevScale
+ }
+ const inset=pocket?max(edgeL,edgeR):W*.033;
+ const pad=max(10,inset)+sc*9.1;
+ const cx=W*.5,mid=(top+bottom)*.5;
+ const low=proj(-76,0,44)[0],high=proj(76,0,44)[0];
+ // 町の端ではカメラだけ先に止め、中央では進行先を広く見せる。
+ const focus=manual?proj(zoomCenter.x,zoomCenter.y,zoomCenter.z):proj(arm.x,arm.y-7,arm.z);
+ const xMin=min(cx,W-4-high*sc),xMax=max(cx,4-low*sc);
+ const lead=manual?0:state==='right'?W*.07:state==='return'?-W*.045:0;
+ let px=clamp(cx-lead-focus[0]*sc,xMin,xMax);
+ const clawX=proj(x,arm.y-9,z)[0]*sc;
+ const safePad=min(pad,W*.43);
+ if(!manual)px=clamp(px,safePad-clawX,W-safePad-clawX);
+ offsetX11=lerp(offsetX11,px,9.5);
+ if(!manual)offsetX11=clamp(offsetX11,safePad-clawX-3,W-safePad-clawX+3);
+ // 下降中は地面を基準に固定。上昇とともに荷物へ視線を移す。
+ const cap=top+head[1]*sc;
+ const floor=bottom+base[1]*sc;
+ const anchor=bottom+front[1]*sc;
+ let py=clamp(top+room*.79+base[1]*sc,min(cap,floor),floor);
+ if(!portrait)py=mix(max(anchor,py),anchor,nearFront);
+ else py=min(floor,max(anchor-min(32,room*.04),cap+min(162,room*.24)));
+ if(raised){
+  const liftAim=top+room*.075+head[1]*sc;
+  const carryY=max(anchor,min(liftAim,bottom+proj(x,arm.y-max(22,hang),z)[1]*sc));
+  py=lifting?mix(py,carryY,smooth(elapsed/.5)):carryY;
+  if(dropping)py=mix(py,anchor,fall);
+  if(state==='reset')py=portrait?max(anchor-24,cap+min(162,room*.24)):anchor
+ }
+ if(manual)py=mid+focus[1]*sc;
+ if(!manual&&zoom>startZoom11+.09&&!raised)py=mid+base[1]*sc;
+ offsetY11=lerp(offsetY11,py,py>offsetY11?11:8);
+ if(!manual&&!raised)offsetY11=min(offsetY11,bottom+spot[1]*sc+3);
+ reframe9=false;viewWidth=sc*158;
+ const focal=V(0,center,0),dir=V(sy*ce,se,cy*ce);
+ camAim.copy(focal);cam.position.copy(focal).addScaledVector(dir,dist);cam.lookAt(focal);
+ cam.aspect=W/H;cam.fov=atan2(H*.5,sc*dist)*360/PI;
+ cam.near=dist-218;cam.far=dist+195;cam.zoom=1;
+ cam.setViewOffset(W,H,W*.5-offsetX11,H*.5-offsetY11,W,H);
+ cam.updateProjectionMatrix();cam.updateMatrixWorld();
+ postU.nearFar.value.set(cam.near,cam.far);
+ scopeSpot9=null;
+ const air=offsetY11-head[1]*sc-top;
+ if(pocket&&!wide9&&air>124){
+  const h=min(112,air-68);
+  scopeSpot9={cx:cx,cy:top+air*.51,w:min(W*.62,2.22*h,250),h,mag:3}
+ }
+ const p=project(0,0,-44);backdrop((1-p.y)*H*.5)
+}
+
 let panY10=0,panX10=0,scale10=0;
 function landscape10(dt){
  scopeSpot9=null;
@@ -2956,7 +3125,7 @@ lens9.frustumCulled=false;lens9.visible=false;lens9.renderOrder=10;screenScene.a
 let scopeSpot9=null;
 function inspect9(){
  lens9.visible=false;
- if(!pocket||wide9||!scopeSpot9||zoomGoal>1.08||zoom>1.08||!['right','wait','back','down'].includes(state))return;
+ if(!pocket||wide9||!scopeSpot9||zoomGoal>2.06||zoom>2.06||!['right','wait','back','down'].includes(state))return;
  const x=crane.position.x,z=crane.position.z;
  const p=project(x,groundTop(x,z)+.45,z);
  if(abs(p.x)>1||abs(p.y)>1)return;
@@ -2996,6 +3165,7 @@ resize();addEventListener('resize',resize);
 const project=(x,y,z)=>V(x,y,z).project(cam);
 function camera(dt){
  if(!dragging){yaw*=exp(-dt*2.6);pitch*=exp(-dt*2.6)}
+ if($('modeSelect').hidden){playCamera11(dt);return}
  if(wide9){landscape10(dt);return}
  if(pocket){pocketCamera(dt);return}
  const ratio=W/H,el=(portrait?48:clamp(34-(ratio-1.2)*12,20,36))*PI/180+pitch;
@@ -3110,6 +3280,8 @@ function openModes(){if(pocket){clearKeys9();closeExtras9()}
  const wasPlaying=$('logo').parentElement!==$('mainMark');
  $('mainMark').append($('logo'));
  $('modeSelect').hidden=false;
+ if(pocket){$('displayNote11').hidden=true;reflectFull11()}
+ zoom=zoomGoal=1;autoZoom=pitch=yaw=0;reframe9=true;
  if(state==='result'&&wasPlaying){restart();update(.016)}
  if(pocket){mobileLayout();reframe9=true}
  if(state==='ready'&&wasPlaying){camera(.02);arm.y=restY;draw(.016)}
@@ -3119,8 +3291,9 @@ function selectMode(mode){
  wake();playMode=mode;
  document.querySelector('header').prepend($('logo'));
  $('modeSelect').hidden=true;
+ $('displayNote11').hidden=true;
  if(pocket){mobileLayout();reframe9=true}
- if(wide9)restY=frontHeight10(false);
+ if($('modeSelect').hidden)restY=standby11();
  restart();last=performance.now()
 }
 $('timed').onclick=()=>selectMode('timed');
@@ -3132,7 +3305,7 @@ function finishRun(){
  if(state==='right')release(1);
  if(state==='wait')setState('back');
  if(state==='back')release(2);
- announce('ラストチャンス！　このプレイまで集計します')
+ announce('これがラスト！ 最後のGETもカウントするよっ🔥')
 }
 $('clock').onclick=()=>{
  if(!win.hidden||!$('overlay').hidden||!$('modeSelect').hidden||state==='result')return;
@@ -3574,30 +3747,41 @@ function dropSim(dt){
 }
 
 const tips=[
- '<em>① 長押し</em> で右へ　<em>② 長押し</em> で奥へ',
- '離すとストップ！',
- '<em>② 長押し</em> で奥へ　離すと下降',
- '離すとアームが下ります',
- '<em>② もう一度</em> で今すぐつかむ！'
+ 'まずは <em>① 長押し</em> で右へ💖　次は <em>② 長押し</em> で奥へ',
+ 'そこだっ！ 離すとストップ💅',
+ '次は <em>② 長押し</em> で奥へ✨　離すと降りるよ！',
+ '狙いはそこ？ 離すと降りるよ〜👇',
+ '<em>② もう一回</em> で今すぐキャッチ💘'
 ];
+// メッセージの変化が町の抽選や物理計算に影響しないようプレイ回数で切り替える。
+function cheerLine11(...lines){return lines[max(0,plays-1)%lines.length]}
+
 let landing=0,startLift=0,travelY=0,travelT=0,rx0=0,rz0=0,releaseMode=false,clampList=[],foldSpan=[1,1,1],caughtCount=0;
 function setState(s){
  state=s;elapsed=0;
  $('one').classList.toggle('next',s==='ready');$('two').classList.toggle('next',s==='wait'||s==='down');
  $('one').classList.toggle('held',s==='right');$('two').classList.toggle('held',s==='back');
- const msg={ready:tips[0],right:tips[1],wait:tips[2],back:tips[3],down:tips[4],close:'ぎゅっ！',up:'持ち上げ中…',return:held.length?'景品口まで運んでいます':'次のチャンスを狙おう！',release:'景品口に投下！',reset:'アームを戻しています',result:'ゲーム終了'};
+ const msg={
+  ready:tips[0],right:tips[1],wait:tips[2],back:tips[3],down:tips[4],
+  close:cheerLine11('ぎゅ〜っ！ 離さないしっ💖','はいっ、ぎゅっ🫶','つかめぇぇ〜っ💥'),
+  up:held.length>1?'え、'+held.length+'個も!? まとめ取りキタ〜っ💅':held.length?'つかんだっ！ そのまま〜っ💗':'あれっ、今の惜しくない？🥹',
+  return:held.length?cheerLine11('GETまで落ちないで〜っ🙏💕','そのまま左の穴までGO〜っ✨','え、これいけるくない？🫶'):'ドンマイ！ 次こそ絶対ゲトろ🔥',
+  release:held.length?'いっけ〜！ GET穴にインっ💘':'次の狙い決めとこっ👀',
+  reset:caughtCount>1?caughtCount+'個ゲットとか天才すぎん？💖':caughtCount?'やばっ、ナイスGET〜っ✨':'次いこ次っ💅',
+  result:'おつ〜っ！ 結果見よっ💖'
+ };
  $('hint').innerHTML=msg[s];$('coins').textContent=coins;if(pocket)switchSides9();
 }
 function press(i){
  wake();if(!$('overlay').hidden||!win.hidden||!$('modeSelect').hidden||expired)return;
- if(i===1&&state==='ready'){winPending=false;plays++;earned=0;caughtCount=0;setState('right');tone(740,.12,.21,'triangle',1108)}
- else if(i===2&&state==='wait'){setState('back');tone(990,.13,.21,'triangle',1480)}
+ if(i===1&&state==='ready'){free11=false;winPending=false;plays++;earned=0;caughtCount=0;setState('right');tone(740,.12,.21,'triangle',1108)}
+ else if(i===2&&state==='wait'){free11=false;setState('back');tone(990,.13,.21,'triangle',1480)}
  else if(i===2&&state==='down'){beginClose(true)}
- else if(i===2&&state==='ready'){$('hint').innerHTML='まずは <em>① を長押し</em> して右へ！';tone(245,.1)}
+ else if(i===2&&state==='ready'){$('hint').innerHTML='まずは <em>① を長押し</em> だよ〜💖';tone(245,.1)}
 }
 function release(i){
  if(i==1&&state==='right'){arm.wx+=arm.vx*.12;arm.vx=0;setState('wait');tone(882,.13)}
- if(i==2&&state==='back'){layoutTime=0;aimed=null;arm.wz+=arm.vz*.12;arm.vz=0;setState('down');tone(632,.17,.19,'triangle',379)}
+ if(i==2&&state==='back'){free11=false;layoutTime=0;aimed=null;arm.wz+=arm.vz*.12;arm.vz=0;setState('down');tone(632,.17,.19,'triangle',379)}
 }
 // 当たり判定用の局所形状。中心と幅、下端・上端を機構の寸法と共有する。
 function solids(o){
@@ -3788,7 +3972,7 @@ function descend(dt){
   planClaw();
   // 待機位置が低い場合も、下降中の再タップに使える時間を確保する。
   const y=OPENDEPTH+groundTop(arm.x,arm.z);
-  payout10=wide9?clamp((arm.y-y)/max(1,66-y),.3,1):1
+  payout10=portrait?1:clamp((arm.y-y)/max(1,66-y),.095,1)
  }
  layoutTime+=dt;
  const x=arm.x+arm.sx,z=arm.z+arm.sz,list=nearby(x,z,13);
@@ -3891,7 +4075,7 @@ function beginClose(manual,contact){
   }else if(dist<5&&b.mass<5&&b.cat!=='train'&&!b.air)bump(b,x,z,max(1.65,(6.2-dist)*.61))
  }
  if(clampList.some(e=>e.o.cat==='human'))cheer(true);
- if(manual&&clampList.length===0){$('hint').textContent='ここでストップ！';if(pocket)switchSides9()}
+ if(manual&&clampList.length===0){$('hint').textContent='ここでぎゅっ！ ナイスタイミング💘';if(pocket)switchSides9()}
 }
 function slideContacts(dt){
  for(const f of fingers)f.r=mix(f.from,f.stop,arm.fold);
@@ -3951,7 +4135,7 @@ function grab(){
  }
  startLift=arm.y;slipWindow=0;
  arm.cushion=held.some(e=>compact(e.o));
- travelY=max(startLift+3,...[...towers,...sea].filter(active).map(o=>o.y+o.h+OPENDEPTH+2.21),wide9?66:restY,arm.depth+29,held.length?max(...held.map(e=>e.hang+28)):0);
+ travelY=max(startLift+3,...[...towers,...sea].filter(active).map(o=>o.y+o.h+OPENDEPTH+2.21),max(66,restY),arm.depth+29,held.length?max(...held.map(e=>e.hang+28)):0);
  setState('up');
 }
 // 保持中も質量中心・慣性・直前の速度を記録。爪が離れた後も同じ速度で積分する。
@@ -4090,7 +4274,7 @@ function carry(dt){
 function advance(dt){
  elapsed+=dt;
  const vx=arm.vx,vz=arm.vz;
- const overhead=wide9?crossing10():[...towers,...sea].reduce((h,o)=>active(o)?max(h,OPENDEPTH+o.y+o.h*o.rig.scale.y+1.78):h,restY);
+ const overhead=$('modeSelect').hidden&&['ready','right','back','wait','reset'].includes(state)?clearance11(arm.x,arm.z):restY;
  if(['right','back','wait'].includes(state))arm.y=mix(arm.y,overhead,1-exp(-dt*7));
  if(state==='ready'){arm.y=mix(arm.y,overhead,1-exp(-dt*5));arm.x=hole.x;arm.z=hole.z}
  if(state==='right'){
@@ -4137,13 +4321,13 @@ function advance(dt){
   }
 
   // 景品が爪から離れた後、落下を追う画面に合わせて空のアームを待機位置へ戻す。
-  if(wide9&&!held.length&&elapsed>.34){
+  if(!held.length&&elapsed>.34&&travelY>restY){
    const span=max(.98,sqrt(max(0,travelY-restY)*.081));
    arm.y=mix(travelY,restY,smooth((elapsed-.34)/span))
   }
   if(elapsed>.41&&!delivering.length&&!loose.some(o=>o.state===2&&o.inTransit&&o.life<3.4&&hypot(o.x-hole.x,o.z-hole.z)<hole.r+4)){
    loose=loose.filter(o=>o.state===2);
-   if(caughtCount){celebrate();fanfare()}else{tone(340,.39,.14,'triangle',173);$('hint').textContent='惜しい！';if(pocket)switchSides9()}
+   if(caughtCount){celebrate();fanfare()}else{tone(340,.39,.14,'triangle',173);$('hint').textContent='惜しすぎ〜っ🥹';if(pocket)switchSides9()}
    setState('reset');landing=arm.y
   }
  }else if(state==='reset'){
@@ -4171,20 +4355,23 @@ function redrawCrane(){
  arrow.position.y=4.53+.61*sin(time*3.5);arrow.visible=!['return','release'].includes(state);
  const tag=$('tag');tag.hidden=!['right','wait','back','down','close'].includes(state);
  if(!tag.hidden){
-  const p=project(x,y+1.6,z),o=choose(x,z);if(!o){tag.hidden=true;return}
-  const sy=(1-p.y)*.5*H;
-  if(pocket){
-   const margin=min(109,(W-edgeL-edgeR)*.43);
-   if(!wide9&&scopeSpot9&&zoomGoal<=1.08&&zoom<=1.08&&state!=='close'){
-    tag.style.left=scopeSpot9.cx+'px';
-    tag.style.top=(scopeSpot9.cy+scopeSpot9.h*.5-3)+'px'
-   }else{
-   tag.style.left=clamp((p.x+1)*.5*W,edgeL+margin,W-edgeR-margin)+'px';
-   tag.style.top=clamp(sy+(sy>H-bar-52?-40:18),edgeT+1,H-bar-26)+'px'
-   }
-  }else{
-   tag.style.left=clamp((p.x+1)*.5*W,82,W-82)+'px';tag.style.top=clamp(sy+(sy>H-bar-110?-54:26),75,H-bar-89)+'px'
+  const p=project(x,y+.45,z),o=choose(x,z);if(!o){tag.hidden=true;return}
+  const sy=(1-p.y)*.5*H,sx=(p.x+1)*.5*W;
+  // 名札で照準を隠さない。手前では十字の横へ寄せる。
+  const margin=min(pocket?107:126,W*.36);
+  const left=(pocket?edgeL:8)+margin,right=W-(pocket?edgeR:8)-margin;
+  const limit=H-bar-(pocket?34:98);
+  let tx=sx,ty=sy+16;
+  if(ty>limit){
+   tx=sx+(sx<W/2?1:-1)*(margin+17);
+   ty=sy-16;
+   if(abs(clamp(tx,left,right)-sx)<margin+10){ty=sy-44;tx=sx}
   }
+  if(pocket&&!wide9&&scopeSpot9&&zoomGoal<=2.06&&zoom<=2.06&&state!=='close'){
+   tx=scopeSpot9.cx;ty=scopeSpot9.cy+scopeSpot9.h*.5-3
+  }
+  tag.style.left=clamp(tx,left,right)+'px';tag.style.top=clamp(ty,pocket?edgeT+1:56,limit)+'px';
+
   const txt=o.name+' <span>'+'★'.repeat(o.stars)+'</span>';if(tag.innerHTML!==txt)tag.innerHTML=txt
  }
 }
@@ -4505,7 +4692,7 @@ function restart(){
   else{[o.x,o.y,o.z]=o.home;o.g.visible=true}
  }
  portraits.clear();collection=[];held=[];delivering=[];loose=[];debris.clear();coins=0;score=0;plays=0;remaining=TIMED_SECONDS;expired=false;refreshClock();last=performance.now();
- arm.x=hole.x;arm.z=hole.z;arm.y=restY;zoom=1;autoZoom=0;clampList=[];targetObj=null;stopContact=null;shareText='';applause=jam=0;trainClock=10.8;phase=0;catClock=13;time=0;nextChime=7;amb=0;confetti=[];showUntil=0;
+ arm.x=hole.x;arm.z=hole.z;arm.y=restY;reframe9=true;zoom=$('modeSelect').hidden?startZoom11:1;autoZoom=0;clampList=[];targetObj=null;stopContact=null;shareText='';applause=jam=0;trainClock=10.8;phase=0;catClock=13;time=0;nextChime=7;amb=0;confetti=[];showUntil=0;
  $('got').textContent='0';$('points').textContent='0';$('award').hidden=true;
  resetEvents();resetFingers();aimed=null;layoutTime=0;arm.fold=0;arm.depth=OPENDEPTH;arm.vx=arm.vz=arm.sx=arm.sz=arm.wx=arm.wz=0;alertTime=0;setState('ready');hide();resetCam();tone(880,.22,.15,'triangle',1320)
 }
@@ -4531,7 +4718,7 @@ $('shelf').onclick=()=>panel('コレクション　'+collection.length+'個',row
 $('overlay').onclick=e=>{if(e.target===$('overlay'))hide()};
 $('sound').onclick=()=>{enabled=!enabled;$('sound').classList.toggle('mute',!enabled);if(master)master.gain.setTargetAtTime(enabled?.29:0,audio.currentTime,.03);if(enabled)tone(870)};
 $('day').onclick=()=>{phase=(floor(phase)+1)%3;tone(980,.1)};
-function resetCam(){zoomGoal=1;yaw=pitch=0;zoomCenter.set(0,0,0)}
+function resetCam(){free11=false;zoomGoal=$('modeSelect').hidden?startZoom11:1;yaw=pitch=0;zoomCenter.set(0,0,0)}
 $('reset').onclick=resetCam;$('plus').onclick=()=>zoomGoal=min(6,zoomGoal*1.4);$('minus').onclick=()=>zoomGoal=max(1,zoomGoal/1.4);
 document.addEventListener('pointerdown',wake,true);
 for(const [id,i] of [['one',1],['two',2]]){
@@ -4560,9 +4747,9 @@ const view=$('view'),touches=new Map();
 function aimAt(x,y){
  let ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(x/W*2-1,1-y/H*2),cam);
  const p=ray.ray.intersectPlane(new T.Plane(V(0,1,0),-4),V());if(!p)return;
- zoomCenter.set(clamp(p.x,-71,71),4,clamp(p.z,-40,40))
+ free11=true;zoomCenter.set(clamp(p.x,-71,71),4,clamp(p.z,-40,40))
 }
-view.addEventListener('wheel',e=>{e.preventDefault();if(e.deltaY<0&&zoom<1.25)aimAt(e.clientX,e.clientY);zoomGoal=clamp(zoomGoal*exp(-e.deltaY*.0013),1,6)},{passive:false});
+view.addEventListener('wheel',e=>{e.preventDefault();if(e.deltaY<0&&!free11)aimAt(e.clientX,e.clientY);zoomGoal=clamp(zoomGoal*exp(-e.deltaY*.0013),1,6)},{passive:false});
 function gap(){let [a,b]=touches.values();return max(1,hypot(a.x-b.x,a.y-b.y))}
 view.onpointerdown=e=>{
  view.setPointerCapture(e.pointerId);touches.set(e.pointerId,{x:e.clientX,y:e.clientY});dragging=true;
@@ -4573,10 +4760,10 @@ view.onpointermove=e=>{
  a.x=e.clientX;a.y=e.clientY;
  if(two){zoomGoal=clamp(zoomGoal*gap()/d,1,6);return}
  yaw=clamp(yaw-dx*.004,-.436,.436);pitch=clamp(pitch+dy*.003,-.136,.19);
- if(zoomGoal>1.36){zoomCenter.x=clamp(zoomCenter.x-dx*174/(W*zoom),-72,72);zoomCenter.z=clamp(zoomCenter.z-dy*237/(W*zoom),-41,41)}
+ if(free11&&zoomGoal>1.36){zoomCenter.x=clamp(zoomCenter.x-dx*174/(W*zoom),-72,72);zoomCenter.z=clamp(zoomCenter.z-dy*237/(W*zoom),-41,41)}
 };
 view.onpointerup=view.onpointercancel=view.onlostpointercapture=e=>{touches.delete(e.pointerId);dragging=!!touches.size};
-view.ondblclick=e=>{if(zoomGoal>1.3)resetCam();else{aimAt(e.clientX,e.clientY);zoomGoal=2.43}};
+view.ondblclick=e=>{if(zoomGoal>startZoom11+.1)resetCam();else{aimAt(e.clientX,e.clientY);zoomGoal=3.25}};
 // 画面の左右で操作する。押した側を記憶し、ドラッグで反対側に移っても切り替えない。
 const glow9=$('glow9'),pc9={start:view.onpointerdown,move:view.onpointermove,end:view.onpointerup,dbl:view.ondblclick,help:$('help').onclick};
 let hold9=null,gesture9=false,tipTimer9=0;
@@ -4585,9 +4772,9 @@ switchSides9=()=>{
  clearTimeout(tipTimer9);
  const single=gesture9||!['ready','right','wait','back'].includes(state);
  guide9.dataset.step=state;guide9.classList.toggle('single9',single);
- $('first9').textContent=state==='right'?'離すと止まる':state==='ready'?'左半分を長押し':'位置決定 ✓';
- $('second9').textContent=state==='back'?'離すと下降':'右半分を長押し';
- $('single9').textContent=!single?'':gesture9?'2本指で視点移動・ピンチで拡大':state==='down'?'右半分をタップで今すぐつかむ！':$('hint').textContent
+ $('first9').textContent=state==='right'?'離すと止まるよっ💖':state==='ready'?'左半分を長押し💖':'ここで決まりっ💅';
+ $('second9').textContent=state==='back'?'離すと降りるよっ👇':state==='wait'?'次は右半分を長押し✨':'右半分を長押し✨';
+ $('single9').textContent=!single?'':gesture9?'2本指で視点移動・ピンチで拡大':state==='down'?'右半分をタップで今すぐぎゅっ💘':$('hint').textContent
 };
 function tip9(msg){
  clearTimeout(tipTimer9);guide9.classList.add('single9');$('single9').textContent=msg;
@@ -4618,7 +4805,7 @@ view.onpointerdown=e=>{
  touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(touches.size===2){
   forget9();dragging=gesture9=true;switchSides9();
-  const [a,b]=touches.values();if(zoomGoal<1.16)aimAt((a.x+b.x)*.5,(a.y+b.y)*.5);
+  const [a,b]=touches.values();if(!free11)aimAt((a.x+b.x)*.5,(a.y+b.y)*.5);
   return
  }
  if(gesture9)return;
@@ -4626,7 +4813,7 @@ view.onpointerdown=e=>{
  const h=hold9={side,id:e.pointerId,start:state,live:false,timer:0};
  if(!['ready','wait','down'].includes(state))return;
  if((side===1)!==(state==='ready')){
-  tip9(state==='ready'?'まずは左半分を長押し →':state==='wait'?'次は右半分を長押し ↑':'右半分をタップで今すぐつかむ！');
+  tip9(state==='ready'?'まずは左半分を長押しだよ〜💖 →':state==='wait'?'次は右半分を長押しで奥へGO〜✨ ↑':'右半分をタップで今すぐぎゅっ💘');
   return
  }
  switchSides9();
@@ -4642,8 +4829,8 @@ view.onpointermove=e=>{
  a.x=e.clientX;a.y=e.clientY;
  if(!two)return;
  zoomGoal=clamp(zoomGoal*gap()/d,1,6);
- if(zoomGoal>1.21){
-  const scale=max(viewWidth*zoom,1);
+ if(zoomGoal>startZoom11+.13){
+  const scale=max(viewWidth,1);
   zoomCenter.x=clamp(zoomCenter.x-dx*162/scale,-72,72);
   zoomCenter.z=clamp(zoomCenter.z-dy*(wide9?326:218)/scale,-41,41)
  }else{
@@ -4673,20 +4860,73 @@ more9.onclick=()=>{
 document.addEventListener('pointerdown',e=>{
  if(pocket&&!extras9.hidden&&e.target.closest('header')&&!more9.contains(e.target))closeExtras9()
 },true);
-$('full9').onclick=async()=>{
- closeExtras9();
- try{
-  if(document.fullscreenElement)await document.exitFullscreen();
-  else await document.documentElement.requestFullscreen()
- }catch{tip9('このブラウザでは全画面にできません')}
-};
-document.addEventListener('fullscreenchange',()=>{
- $('full9').setAttribute('aria-label',document.fullscreenElement?'全画面を終了':'全画面表示');
+// 全画面化はボタンから開始。回転ロックを使えない端末には手動操作を案内する。
+function fullElement11(){return document.fullscreenElement||document.webkitFullscreenElement}
+function canFull11(){
+ const root=document.documentElement;
+ return !!(root&&(root.requestFullscreen&&document.fullscreenEnabled!==false||root.webkitRequestFullscreen&&document.webkitFullscreenEnabled!==false))
+}
+let locked11=false,fullBusy11=false;
+function reflectFull11(){
+ const active=!!fullElement11(),button=$('wideStart11');
+ const label=active?'全画面を終了':'横全画面にする';
+ button.querySelector('span').textContent=label;
+ button.setAttribute('aria-pressed',String(active));
+ button.setAttribute('aria-label',active?label:'推奨：'+label);
+ $('full9').setAttribute('aria-label',active?label:'全画面表示');
+ $('full9').hidden=!active&&!canFull11()
+}
+function setNote11(msg){
+ const note=$('displayNote11');
+ if($('modeSelect').hidden){if(msg&&pocket)tip9(msg);return}
+ note.textContent=msg;note.hidden=!msg
+}
+function screenChanged11(){
+ if(!fullElement11()&&locked11){try{screen.orientation.unlock()}catch{}locked11=false}
+ reflectFull11();
+ if(!fullElement11()||innerWidth>innerHeight)setNote11('');
  requestAnimationFrame(resize)
+}
+async function toggleFull11(landscape){
+ if(fullBusy11)return;
+ fullBusy11=true;
+ setNote11('');
+ try{
+  if(fullElement11()){
+   const exit=document.exitFullscreen||document.webkitExitFullscreen;
+   if(exit)await exit.call(document);
+   return
+  }
+  const root=document.documentElement;
+  if(!canFull11()){
+   setNote11(innerWidth<=innerHeight?'このブラウザは全画面に未対応だよ。スマホを横にして遊んでね📱':'全画面は使えないけど、このまま横向きで遊べるよ✨');
+   return
+  }
+  await (root.requestFullscreen||root.webkitRequestFullscreen).call(root);
+  if(landscape){
+   try{
+    if(screen.orientation?.lock){await screen.orientation.lock('landscape');locked11=true}
+   }catch{}
+   if(innerWidth<=innerHeight)setNote11('スマホを横にしてね📱 回らないときは画面回転のロックを解除してね')
+  }
+ }catch{
+  setNote11('全画面に切り替えられなかったよ。横向きでも遊べるよ📱')
+ }finally{
+  fullBusy11=false;
+  reflectFull11();requestAnimationFrame(resize)
+ }
+}
+$('wideStart11').onclick=()=>toggleFull11(true);
+$('full9').onclick=()=>{closeExtras9();toggleFull11(false)};
+document.addEventListener('fullscreenchange',screenChanged11);
+document.addEventListener('webkitfullscreenchange',screenChanged11);
+addEventListener('resize',()=>{
+ if(!$('modeSelect').hidden&&innerWidth>innerHeight&&fullElement11())setNote11('')
 });
+
 $('help').onclick=()=>{
  if(!pocket)return pc9.help();
- panel('遊び方','<p><strong>① 画面の左半分を長押し →</strong><br>右に進み、離したところで止まります。</p><p><strong>② 画面の右半分を長押し ↑</strong><br>奥に進み、離すと下降します。下降中に右半分をもう一度タップすると、その場で爪が閉じます。</p><p>十字を狙いたい景品に合わせよう。電車や建物は屋根の金具が目印！</p><p><strong>視点の操作</strong><br>2本指を同時に置いて動かすと回転。指を広げると拡大し、そのまま視点を移動できます。縦画面で上に余白があると、狙っている場所が自動で3倍に拡大されます。右上の設定から元の大きさに戻せます。</p><p>3分モードは時間内に高得点を狙おう。エンドレスモードは時間制限なし。上の一時停止から終了して結果をシェアできます。</p><p>獲得した景品の★の数だけコインが増えます。金の生る木は10枚、福の神・大黒天は30枚！　箱のアイコンからコレクションを開けます。</p>','ゲームに戻る')
+ panel('遊び方','<p><strong>① 画面の左半分を長押し →</strong><br>右に進み、離したところで止まります。</p><p><strong>② 画面の右半分を長押し ↑</strong><br>奥に進み、離すと下降します。下降中に右半分をもう一度タップすると、その場で爪が閉じます。</p><p>十字を狙いたい景品に合わせよう。電車や建物は屋根の金具が目印！</p><p><strong>視点の操作</strong><br>2本指を同時に置いて動かすと回転。指を広げると拡大し、そのまま視点を移動できます。縦画面で上に余白があると、狙っている場所が自動で3倍に拡大されます。指をつまむと町全体を見渡せます。右上の設定から最初の倍率に戻せます。</p><p>3分モードは時間内に高得点を狙おう。エンドレスモードは時間制限なし。上の一時停止から終了して結果をシェアできます。</p><p>獲得した景品の★の数だけコインが増えます。金の生る木は10枚、福の神・大黒天は30枚！　箱のアイコンからコレクションを開けます。</p>','ゲームに戻る')
 };
 if(pocket)switchSides9();
 
